@@ -1,0 +1,135 @@
+/**
+ * The source registry: standard works behind the system definitions, plus each system's
+ * own records. Ids are unique; the first record for an id wins.
+ */
+import { sources as geomancy } from '../systems/geomancy/sources.js';
+import { sources as iching } from '../systems/iching/sources.js';
+import { sources as kaucim } from '../systems/kaucim/sources.js';
+import { sources as lenormand } from '../systems/lenormand/sources.js';
+import { sources as omikuji } from '../systems/omikuji/sources.js';
+import { sources as runes } from '../systems/runes/sources.js';
+import { sources as tarot } from '../systems/tarot/sources.js';
+import type { SourceRecord, SystemId } from './types.js';
+
+export const coreSources: SourceRecord[] = [
+  {
+    id: 'core-dummett-game',
+    title: 'The Game of Tarot',
+    author: 'Michael Dummett',
+    year: '1980',
+    type: 'academic',
+    supports: 'Tarot began as a trick-taking card game in fifteenth-century northern Italy.',
+  },
+  {
+    id: 'core-wicked-pack',
+    title: 'A Wicked Pack of Cards: The Origins of the Occult Tarot',
+    author: 'Ronald Decker, Thierry Depaulis and Michael Dummett',
+    year: '1996',
+    type: 'academic',
+    supports: 'Occult and fortune-telling uses of tarot date from late eighteenth-century France.',
+  },
+  {
+    id: 'core-waite-key',
+    title: 'The Pictorial Key to the Tarot',
+    author: 'Arthur Edward Waite',
+    year: '1911',
+    type: 'primary-text',
+    licence: 'Public domain text',
+    supports: 'The stated intentions behind the Rider-Waite-Smith deck.',
+    notes: 'A statement of one occultist reading, not evidence of the cards’ earlier history.',
+  },
+  {
+    id: 'core-hechtel-game',
+    title: 'Das Spiel der Hofnung (The Game of Hope)',
+    author: 'Johann Kaspar Hechtel',
+    year: 'about 1799',
+    type: 'primary-text',
+    supports: 'The 36 subjects and numbering later used by the Petit Lenormand.',
+    notes: 'A board-and-card race game published in Nuremberg, not a divination manual.',
+  },
+  {
+    id: 'core-smith-yijing',
+    title: 'Fathoming the Cosmos and Ordering the World: The Yijing and Its Evolution in China',
+    author: 'Richard J. Smith',
+    year: '2008',
+    type: 'academic',
+    supports: 'The history of the Yijing as divination manual, classic and philosophical text.',
+  },
+  {
+    id: 'core-strickmann-oracle',
+    title: 'Chinese Poetry and Prophecy: The Written Oracle in East Asia',
+    author: 'Michel Strickmann, edited by Bernard Faure',
+    year: '2005',
+    type: 'academic',
+    supports: 'Temple lot poems in China and their relatives in Japan.',
+  },
+  {
+    id: 'core-reader-tanabe',
+    title: 'Practically Religious: Worldly Benefits and the Common Religion of Japan',
+    author: 'Ian Reader and George J. Tanabe, Jr',
+    year: '1998',
+    type: 'academic',
+    supports: 'Omikuji within everyday practice at Japanese temples and shrines.',
+  },
+  {
+    id: 'core-savage-smith',
+    title: 'Islamic Geomancy and a Thirteenth-Century Divinatory Device',
+    author: 'Emilie Savage-Smith and Marion B. Smith',
+    year: '1980',
+    type: 'academic',
+    supports: 'Arabic geomancy (ʿilm al-raml) and its procedure.',
+  },
+  {
+    id: 'core-skinner-geomancy',
+    title: 'Terrestrial Astrology: Divination by Geomancy',
+    author: 'Stephen Skinner',
+    year: '1980',
+    type: 'specialist',
+    supports: 'The spread of geomancy into Latin Europe and the sixteen Latin figures.',
+  },
+  {
+    id: 'core-barnes-runes',
+    title: 'Runes: A Handbook',
+    author: 'Michael P. Barnes',
+    year: '2012',
+    type: 'academic',
+    supports: 'Runes as writing systems, and the limits of evidence for runic divination.',
+  },
+  {
+    id: 'core-tacitus-germania',
+    title: 'Germania, chapter 10',
+    author: 'Tacitus',
+    year: '98 CE',
+    type: 'primary-text',
+    supports: 'An outsider’s account of lot-casting with marked slips among Germanic peoples.',
+    notes: 'The text does not say the marks were runes.',
+  },
+];
+
+function merge(lists: SourceRecord[][]): SourceRecord[] {
+  const byId = new Map<string, SourceRecord>();
+  for (const record of lists.flat()) if (!byId.has(record.id)) byId.set(record.id, record);
+  return [...byId.values()];
+}
+
+const bySystem: Record<SystemId, SourceRecord[]> = {
+  tarot,
+  lenormand,
+  iching,
+  omikuji,
+  kaucim,
+  geomancy,
+  runes,
+};
+
+export const allSources: SourceRecord[] = merge([coreSources, ...Object.values(bySystem)]);
+
+const index = new Map(allSources.map((s) => [s.id, s]));
+
+export function getSource(id: string): SourceRecord | undefined {
+  return index.get(id);
+}
+
+export function sourcesForSystem(id: SystemId): SourceRecord[] {
+  return bySystem[id];
+}

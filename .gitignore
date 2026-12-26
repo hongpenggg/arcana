@@ -79,3 +79,10 @@ coverage/
 # System files
 Thumbs.db
 .DS_Store
+
+# Playwright and Vercel
+playwright-report/
+test-results/
+blob-report/
+.vercel/
+.env*.local

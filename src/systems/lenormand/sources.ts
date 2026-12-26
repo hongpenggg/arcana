@@ -1,0 +1,45 @@
+import type { SourceRecord } from '../../core/types.js';
+
+export const sources: SourceRecord[] = [
+  {
+    id: 'len-wiki-hechtel',
+    title: 'Johann Kaspar Hechtel',
+    author: 'Wikipedia contributors',
+    type: 'reference',
+    url: 'https://en.wikipedia.org/wiki/Johann_Kaspar_Hechtel',
+    accessed: '2026-12-26',
+    licence: 'CC BY-SA 4.0',
+    supports: 'The rules of the Game of Hope, its 36 subjects and their French and German playing cards.',
+    notes: 'A tertiary summary. It cites Hoffmann and Kroppenstedt, Wahrsagekarten (1972), and the British Museum Schreiber catalogue (1901), which Arcana has not opened.',
+  },
+  {
+    id: 'len-wiki-lenormand',
+    title: 'Marie Anne Lenormand',
+    author: 'Wikipedia contributors',
+    type: 'reference',
+    url: 'https://en.wikipedia.org/wiki/Marie_Anne_Lenormand',
+    accessed: '2026-12-26',
+    licence: 'CC BY-SA 4.0',
+    supports: 'Lenormand’s life and death in 1843, the later use of the name, and a check on the playing-card insets and variant names.',
+    notes: 'A tertiary summary that draws on Decker, Depaulis and Dummett, A Wicked Pack of Cards (1996).',
+  },
+  {
+    id: 'len-greer-forerunner',
+    title: 'A new Lenormand deck discovery',
+    author: 'Mary K. Greer',
+    year: '2013',
+    type: 'specialist',
+    url: 'https://marykgreer.com/2013/07/12/a-new-lenormand-deck-discovery/',
+    supports: 'The report of an earlier set of 32 fortune-telling pictures that may lie behind the game.',
+    notes: 'Arcana has not verified the claim independently.',
+  },
+  {
+    id: 'len-editorial',
+    title: 'Lenormand card meanings, pairs and tableau guidance',
+    author: 'Arcana editorial',
+    year: '2026',
+    type: 'editorial',
+    supports: 'Every card meaning, near and far reading, pair meaning and method note in the Lenormand room.',
+    notes: 'Summarises the meanings commonly taught in modern Lenormand practice. The nineteenth-century instruction sheet attributed to “Philippe Lenormand” was not consulted, so nothing here is quoted from it. Schools disagree about many cards.',
+  },
+];
