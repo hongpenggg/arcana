@@ -47,6 +47,11 @@
   margin-top: 28%;
   opacity: 0.92;
 }
+[data-room='games'] .card-numeral {
+  margin-top: 25%;
+  font-size: calc(var(--card-w, 3.25rem) * 0.36);
+  line-height: 1;
+}
 [data-room='games'] .suit {
   fill: currentColor;
 }
@@ -87,7 +92,7 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-[data-room='games'] .card-button[aria-disabled='true'] .card-face {
+[data-room='games'] .choosing .card-button[aria-disabled='true'] .card-face {
   filter: brightness(0.62) saturate(0.6);
 }
 [data-room='games'] .card-button[aria-pressed='true'] {

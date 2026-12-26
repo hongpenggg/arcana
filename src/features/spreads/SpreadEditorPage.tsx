@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { LIMITS } from '../../core/limits.js';
 import { toStorageError } from '../../storage/errors.js';
 import { getSpread, saveSpread } from '../../storage/spreads.js';
@@ -70,7 +70,9 @@ function Editor({ id, initial }: { id: string; initial: Draft }) {
   const [draft, setDraft] = useState(initial);
   const [selected, setSelected] = useState(initial.positions[0]?.key);
   const [tried, setTried] = useState(false);
-  const [status, setStatus] = useState<string>('');
+  // The first save moves to the spread's own address, which mounts a fresh editor.
+  const justSaved = (useLocation().state as { saved?: boolean } | null)?.saved;
+  const [status, setStatus] = useState<string>(justSaved ? 'Spread saved' : '');
   const [failure, setFailure] = useState<string>();
 
   const errors = check(draft);
@@ -120,7 +122,7 @@ function Editor({ id, initial }: { id: string; initial: Draft }) {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const stored = await save();
-    if (stored && !id) void navigate(`/spreads/${stored}`, { replace: true });
+    if (stored && !id) void navigate(`/spreads/${stored}`, { replace: true, state: { saved: true } });
   };
 
   const use = async (system: 'tarot' | 'lenormand') => {

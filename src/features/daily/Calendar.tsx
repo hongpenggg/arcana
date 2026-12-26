@@ -72,14 +72,14 @@ export function Calendar({ today, marks }: { today: string; marks: ReadonlyMap<s
   return (
     <div className="max-w-xl">
       <div className="flex items-center justify-between gap-2">
-        <Button variant="quiet" onClick={() => setCursor(shiftMonth(cursor, -1))}>
-          Earlier month
+        <Button variant="quiet" aria-label="Earlier month" onClick={() => setCursor(shiftMonth(cursor, -1))}>
+          Earlier
         </Button>
         <p aria-live="polite" className="font-display text-lg">
           {month}
         </p>
-        <Button variant="quiet" onClick={() => setCursor(shiftMonth(cursor, 1))} disabled={cursor.slice(0, 7) >= today.slice(0, 7)}>
-          Later month
+        <Button variant="quiet" aria-label="Later month" onClick={() => setCursor(shiftMonth(cursor, 1))} disabled={cursor.slice(0, 7) >= today.slice(0, 7)}>
+          Later
         </Button>
       </div>
       <table ref={table} role="grid" aria-label={`Daily draws, ${month}`} onKeyDown={onKey} className="mt-3 w-full table-fixed border-collapse text-center">

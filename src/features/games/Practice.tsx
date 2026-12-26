@@ -239,7 +239,7 @@ export function Practice() {
         <h3 className="mb-2 text-xl">Your hand</h3>
         {notice && <p className="mb-3 max-w-reading" role="alert">{notice}</p>}
         {yourHand.length > 0 ? (
-          <Hand cards={yourHand} enabled={enabled} selected={discarding ? picked : undefined} onChoose={choose} label="Your hand" />
+          <Hand cards={yourHand} enabled={enabled} selected={discarding ? picked : undefined} onChoose={choose} label="Your hand" dim={yourTurn || discarding} />
         ) : (
           <p>No cards left.</p>
         )}

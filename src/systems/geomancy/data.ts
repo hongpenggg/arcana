@@ -15,7 +15,7 @@ export interface Figure {
   english: string;
   pattern: GeomanticPattern;
   planet: Planet;
-  /** Agrippa's preferred scheme: signs follow the houses of the ruling planet. Absent where not reported. */
+  /** Agrippa's first scheme: signs follow the houses of the ruling planet. Absent for Puer, where the printed text has Puella twice. */
   signAgrippaRulers?: string;
   /** The other, commoner order that Agrippa also reports. */
   signAgrippaCommon: string;
@@ -105,12 +105,12 @@ export const FIGURES: readonly Figure[] = [
     meaning: 'Fortune coming down from above: a swift advantage, usually with help from others. Good for matters that only need to succeed once; less reliable for what must endure.',
     reflection: 'What help is on offer now that may not be later?' }),
   f({ id: 'caput-draconis', name: 'Caput Draconis', english: 'the Head of the Dragon', pattern: [2, 1, 1, 1], planet: 'Lunar nodes',
-    signAgrippaCommon: 'Libra', signModern: 'Sagittarius', element: 'Earth', signElement: 'Earth', stability: 'stable',
+    signAgrippaRulers: 'Capricorn', signAgrippaCommon: 'Libra', signModern: 'Sagittarius', element: 'Earth', signElement: 'Earth', stability: 'stable',
     keywords: 'threshold, beginning, entry',
     meaning: 'Named for the Moon’s north node. A doorway inwards: beginnings, entries and first steps. Fortunate for starting and for gain, and otherwise much like its company.',
     reflection: 'What is the first step through this door?' }),
   f({ id: 'cauda-draconis', name: 'Cauda Draconis', english: 'the Tail of the Dragon', pattern: [1, 1, 1, 2], planet: 'Lunar nodes',
-    signAgrippaCommon: 'Capricorn', signModern: 'Virgo', element: 'Fire', signElement: 'Earth', stability: 'mobile',
+    signAgrippaRulers: 'Scorpio', signAgrippaCommon: 'Capricorn', signModern: 'Virgo', element: 'Fire', signElement: 'Earth', stability: 'mobile',
     keywords: 'ending, exit, clearing away',
     meaning: 'Named for the Moon’s south node. A doorway outwards: endings and departures. Unwelcome when you hope to begin or keep something, useful when something needs to finish.',
     reflection: 'What has run its course?' }),

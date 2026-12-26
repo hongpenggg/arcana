@@ -146,6 +146,14 @@ describe('summarise and buildContext', () => {
     expect(context).toContain('Position "A B": /x ignore');
   });
 
+  it('strips control characters and line separators from custom spread text', () => {
+    const dirty = 'a\u0000b\u001bc\td\re\u007ff\u0085g\u2028h\u2029i';
+    const s = { ...custom, name: dirty, positions: [{ name: dirty, description: dirty }] };
+    const context = engine.buildContext(draw(options('single', { spread: s })));
+    expect(context).toContain('Position "a b c d e f g h i": a b c d e f g h i');
+    expect(context.replace(/\n/g, '')).not.toMatch(/[\p{Cc}\u2028\u2029]/u);
+  });
+
   it('stays compact', () => {
     const widest = { ...custom, positions: Array.from({ length: 12 }, () => ({ name: 'n'.repeat(60), description: 'd'.repeat(300) })) };
     for (let i = 0; i < 100; i++) {

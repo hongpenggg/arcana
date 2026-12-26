@@ -82,7 +82,8 @@ function laid(result: ResultOf<'tarot'>) {
   }));
 }
 
-const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f\u2028\u2029<>]+/g, ' ').trim();
+// \p{Cc} covers control characters, including newlines and tabs.
+const oneLine = (s: string) => s.replace(/[\p{Cc}\u2028\u2029<>]+/gu, ' ').trim();
 
 function patterns(result: ResultOf<'tarot'>): string {
   const cards = result.cards.map((c) => getCard(c.cardId)!);

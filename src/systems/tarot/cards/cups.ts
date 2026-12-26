@@ -28,7 +28,7 @@ export const cupsCards: CardEntry[] = [
   { id: 'cups-5', name: 'Five of Cups', keywords: { upright: ['grief', 'regret', 'what remains'], reversed: ['acceptance', 'return', 'recovering'] },
     upright: 'Something is lost and it hurts. Let it hurt, and in time turn to see what still stands. Both are true.',
     reversed: 'The weight is shifting. You may be ready to forgive, return or gather what was saved. Healing need not be tidy.',
-    visual: 'A figure in a long black cloak stands head bowed over three spilled cups. Two full cups stand behind. A bridge crosses a river toward a small house.',
+    visual: 'A figure in a long black cloak stands head bowed over three spilled cups. Two full cups stand behind. A bridge crosses a river toward a small keep.',
     symbolism: 'The posture sees only the spill; the bridge and the standing cups are behind, waiting to be noticed.',
     note: 'Waite reads loss with something left over, and also inheritance that falls short of hopes.', related: ['cups-6', 'swords-3', 'pentacles-5'], atlas: ['cup', 'bridge', 'river', 'house', 'cloak'] },
   { id: 'cups-6', name: 'Six of Cups', keywords: { upright: ['memory', 'nostalgia', 'simple kindness'], reversed: ['living in the past', 'growing up', 'moving forward'] },

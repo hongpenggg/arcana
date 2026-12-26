@@ -9,10 +9,12 @@ export interface HandProps {
   selected?: ReadonlySet<string>;
   onChoose: (card: Card) => void;
   label: string;
+  /** Shade the unplayable cards; off while there is no choice to make. */
+  dim?: boolean;
 }
 
 /** A hand sorted into suits, one tab stop, arrow keys to move between cards. */
-export function Hand({ cards, enabled, selected, onChoose, label }: HandProps) {
+export function Hand({ cards, enabled, selected, onChoose, label, dim = true }: HandProps) {
   const sorted = sortHand(cards);
   const [at, setAt] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -38,7 +40,7 @@ export function Hand({ cards, enabled, selected, onChoose, label }: HandProps) {
   });
 
   return (
-    <div ref={root} className="hand" role="group" aria-label={label}>
+    <div ref={root} className={`hand ${dim ? 'choosing' : ''}`} role="group" aria-label={label}>
       {groups.map((g) => (
         <div key={g.suit} className="hand-suit" role="group" aria-label={SUIT_NAMES[g.suit]}>
           {g.cards.map(({ card, index }) => (

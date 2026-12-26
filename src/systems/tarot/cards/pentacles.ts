@@ -40,7 +40,7 @@ export const pentaclesCards: CardEntry[] = [
   { id: 'pentacles-7', name: 'Seven of Pentacles', keywords: { upright: ['patience', 'assessment', 'slow return'], reversed: ['poor return', 'impatience', 'worry over a loan'] },
     upright: 'Pause and look at what your work has grown. Decide whether to keep tending, change method or wait for the season.',
     reversed: 'Effort and reward are out of step. Be honest about sunk time, and careful about lending or adding more.',
-    visual: 'A young farmer leans chin on hands over a long hoe, looking at a leafy bush on which seven coins hang like fruit.',
+    visual: 'A young farmer leans chin on hands over a long hoe, looking at a leafy bush hung with coins like fruit; six are on the plant and a seventh lies at his feet.',
     symbolism: 'A break in the labour: the crop is there and not yet picked.',
     note: 'Waite calls the older meanings exceedingly contradictory.', related: ['pentacles-8', 'cups-7', 'major-12'], atlas: ['coin', 'tree', 'garden'] },
   { id: 'pentacles-8', name: 'Eight of Pentacles', keywords: { upright: ['practice', 'diligence', 'apprenticeship'], reversed: ['drudgery', 'shortcuts', 'misplaced perfectionism'] },

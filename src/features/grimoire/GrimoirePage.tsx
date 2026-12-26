@@ -31,8 +31,8 @@ function Tally({ entries }: { entries: GrimoireEntry[] }) {
   if (total === 0) return null;
   return (
     <p className="mt-6 max-w-reading text-sm text-on-ground-muted">
-      Of the {total} {total === 1 ? 'reading' : 'readings'} you have weighed: {counts.fitted} fitted, {counts.partly}{' '}
-      partly, {counts['did-not-fit']} did not fit. A miss is as worth noting as a hit.
+      Looking back so far: {counts.fitted} fitted, {counts.partly} partly and {counts['did-not-fit']} did not fit. A miss is
+      as worth noting as a hit.
     </p>
   );
 }

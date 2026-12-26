@@ -4,7 +4,7 @@ export const swordsCards: CardEntry[] = [
   { id: 'swords-1', name: 'Ace of Swords', keywords: { upright: ['clarity', 'breakthrough', 'plain truth'], reversed: ['muddled thought', 'harsh words', 'force misapplied'] },
     upright: 'A sharp insight cuts through. State the question in one sentence and act on what becomes obvious.',
     reversed: 'The mind is cutting the wrong thing. Check the facts and the tone before using them.',
-    visual: 'A hand from a cloud grips an upright sword whose tip passes through a golden crown hung with olive and palm sprigs. Bare grey mountains lie below.',
+    visual: 'A hand from a cloud grips an upright sword whose tip passes through a golden crown hung with olive and palm sprigs. Bare mountains lie below.',
     symbolism: 'Victory and peace are both on the crown; the blade can serve either.',
     note: 'Waite calls it a card of great force, in love as much as in hatred.', related: ['major-11', 'swords-2', 'cups-1'], atlas: ['sword', 'crown', 'hand', 'cloud', 'mountain'] },
   { id: 'swords-2', name: 'Two of Swords', keywords: { upright: ['stalemate', 'guardedness', 'weighing'], reversed: ['indecision breaking', 'false calm', 'duplicity'] },

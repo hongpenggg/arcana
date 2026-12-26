@@ -1,7 +1,11 @@
 /**
  * The source registry: standard works behind the system definitions, plus each system's
- * own records. Ids are unique; the first record for an id wins.
+ * and the history pages' own records. Ids are unique; the first record for an id wins.
+ * The core-* records were checked against catalogue or publisher listings on 2026-12-26.
+ * Records are small and carry no system content, so lookup stays synchronous.
  */
+import { sources as atlas } from '../features/atlas/data/sources.js';
+import { sources as games } from '../features/games/sources.js';
 import { sources as geomancy } from '../systems/geomancy/sources.js';
 import { sources as iching } from '../systems/iching/sources.js';
 import { sources as kaucim } from '../systems/kaucim/sources.js';
@@ -35,8 +39,10 @@ export const coreSources: SourceRecord[] = [
     year: '1911',
     type: 'primary-text',
     licence: 'Public domain text',
+    url: 'https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot',
+    accessed: '2026-12-26',
     supports: 'The stated intentions behind the Rider-Waite-Smith deck.',
-    notes: 'A statement of one occultist reading, not evidence of the cards’ earlier history.',
+    notes: 'Released in 1910 with a 1911 imprint. A statement of one occultist reading, not evidence of the cards’ earlier history.',
   },
   {
     id: 'core-hechtel-game',
@@ -53,6 +59,8 @@ export const coreSources: SourceRecord[] = [
     author: 'Richard J. Smith',
     year: '2008',
     type: 'academic',
+    url: 'https://www.upress.virginia.edu/title/2188',
+    accessed: '2026-12-26',
     supports: 'The history of the Yijing as divination manual, classic and philosophical text.',
   },
   {
@@ -61,6 +69,8 @@ export const coreSources: SourceRecord[] = [
     author: 'Michel Strickmann, edited by Bernard Faure',
     year: '2005',
     type: 'academic',
+    url: 'https://sup.org/books/cite/?id=3284',
+    accessed: '2026-12-26',
     supports: 'Temple lot poems in China and their relatives in Japan.',
   },
   {
@@ -122,13 +132,18 @@ const bySystem: Record<SystemId, SourceRecord[]> = {
   runes,
 };
 
-export const allSources: SourceRecord[] = merge([coreSources, ...Object.values(bySystem)]);
+export const allSources: SourceRecord[] = merge([coreSources, ...Object.values(bySystem), games, atlas]);
 
 const index = new Map(allSources.map((s) => [s.id, s]));
 
 export function getSource(id: string): SourceRecord | undefined {
   return index.get(id);
 }
+
+/** Records used by the history and tarocchi pages. */
+export const historySources: SourceRecord[] = games;
+
+export const atlasSources: SourceRecord[] = atlas;
 
 export function sourcesForSystem(id: SystemId): SourceRecord[] {
   return bySystem[id];

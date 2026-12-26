@@ -9,7 +9,7 @@ import { download, toMarkdown } from './format.js';
 import { summariseEntries } from './summaries.js';
 
 const bytes = (n: number) =>
-  n < 1024 ? `${n} bytes` : n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  n < 1024 ? `${n} bytes` : n < 1048576 ? `${Math.round(n / 1024)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(1)} GB`;
 
 export function describeImport(r: ImportReport): string {
   const line = (name: string, c: ImportReport['entries']) =>

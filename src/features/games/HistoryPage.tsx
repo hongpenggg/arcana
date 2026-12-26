@@ -29,13 +29,13 @@ export default function HistoryPage() {
               {chapter.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              {chapter.cards && (
+              {chapter.cards?.ids.every((id) => artFor(DECK.get(id) as Card)) && (
                 <figure className="example-row">
                   <ul>
                     {chapter.cards.ids.map((id) => {
                       const card = DECK.get(id) as Card;
                       return (
-                        <li key={id} role="img" aria-label={cardName(card)} className={artFor(card) ? 'pictured' : ''}>
+                        <li key={id} role="img" aria-label={cardName(card)} className="pictured">
                           <CardFace card={card} />
                         </li>
                       );

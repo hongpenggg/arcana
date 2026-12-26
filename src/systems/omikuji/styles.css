@@ -248,6 +248,11 @@
   margin-bottom: 0.75rem;
 }
 
+[data-room="omikuji"] .omk-taken {
+  width: 100%;
+  scroll-margin-top: 1rem;
+}
+
 /* Rack */
 [data-room="omikuji"] .omk-rack-section,
 [data-room="omikuji"] .omk-about,

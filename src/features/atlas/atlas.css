@@ -1,0 +1,38 @@
+/* The plate book: one ruled sheet of line drawings. Scoped to the atlas room. */
+[data-room='atlas'] .atlas-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  background: var(--surface);
+  border: 3px double currentColor;
+  padding: 0;
+  list-style: none;
+}
+[data-room='atlas'] .atlas-sheet > li { box-shadow: 0 0 0 0.5px currentColor; display: flex; }
+[data-room='atlas'] .atlas-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem 0.75rem;
+  min-height: 44px;
+}
+[data-room='atlas'] .atlas-cell .atlas-plate { width: 100%; max-width: 6.5rem; aspect-ratio: 1; }
+[data-room='atlas'] .atlas-cell span { font-style: italic; font-size: 1.125rem; text-align: center; }
+[data-room='atlas'] .atlas-cell:hover,
+[data-room='atlas'] .atlas-cell:focus-visible { color: var(--atlas-hi); outline-offset: -4px; }
+[data-room='atlas'] { --atlas-hi: #274a80; }
+[data-room='atlas'] .atlas-figure {
+  border: 3px double currentColor;
+  padding: 1.5rem;
+  max-width: 20rem;
+}
+[data-room='atlas'] .atlas-figure .atlas-plate { width: 100%; aspect-ratio: 1; }
+[data-room='atlas'] .atlas-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  column-gap: 2rem;
+  list-style: none;
+  padding: 0;
+}
+[data-room='atlas'] .atlas-compare > li { border-top: 2px solid currentColor; padding: 0.75rem 0 1.75rem; }

@@ -101,6 +101,15 @@ describe('spread editor', () => {
     expect(card).toHaveAccessibleName(/Column 5, row 3/);
   });
 
+  it('still says it saved after the first save changes the address', async () => {
+    app('/spreads/new');
+    await userEvent.type(screen.getByLabelText('Name'), 'One');
+    await userEvent.type(screen.getByLabelText('Position 1 name'), 'Here');
+    await userEvent.click(screen.getByRole('button', { name: 'Save spread' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Edit spread' })).toBeInTheDocument();
+    expect(await screen.findByText('Spread saved')).toBeInTheDocument();
+  });
+
   it('removes positions and offers no Lenormand line for one card', async () => {
     app('/spreads/new');
     expect(screen.queryByRole('button', { name: 'Use with Lenormand' })).not.toBeInTheDocument();

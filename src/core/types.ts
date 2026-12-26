@@ -36,6 +36,12 @@ export interface SourceRecord {
   licence?: string;
   /** What in the app relies on this source. */
   supports: string;
+  /**
+   * How far the source was checked while writing. 'opened': the cited text itself was read.
+   * 'summary': only a catalogue record, search result or another work citing it was seen.
+   * 'background': cited from general knowledge as further reading. 'own': written for this app.
+   */
+  basis?: 'opened' | 'summary' | 'background' | 'own';
   /** Known disagreements or limits. */
   notes?: string;
 }

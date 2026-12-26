@@ -1,6 +1,7 @@
 @media print {
-  body > #root header,
-  body > #root footer,
+  /* The site header and footer only: the page's own heading is in a header too. */
+  #root > div > header,
+  #root > div > footer,
   [data-room] button,
   .no-print {
     display: none !important;

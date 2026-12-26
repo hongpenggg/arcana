@@ -58,7 +58,7 @@ function Trick() {
 export default function HomePage() {
   return (
     <div data-room="sanctuary" className="room night">
-      <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6 lg:pt-10">
+      <div className="mx-auto w-full max-w-page px-4 pt-8 sm:px-6 lg:pt-10">
         <div className="mb-8 grid gap-5 lg:mb-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-12">
           <h1 tabIndex={-1} className="text-4xl sm:text-5xl lg:text-[4.5rem] lg:leading-[1.05]">
             Arcana Mystica
@@ -79,8 +79,13 @@ export default function HomePage() {
           </div>
         </div>
 
-        <Doorways />
+      </div>
 
+      <div className="mx-auto w-full max-w-[112rem] px-4 sm:px-6 lg:px-3">
+        <Doorways />
+      </div>
+
+      <div className="mx-auto w-full max-w-page px-4 pb-16 sm:px-6">
         <section aria-labelledby="daily" className="mt-20 flex flex-col-reverse items-center gap-8 sm:flex-row sm:justify-center sm:gap-16">
           <CardBack />
           <div className="max-w-md">

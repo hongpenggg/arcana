@@ -1,13 +1,45 @@
 import type { SystemId } from '../../core/types.js';
-import { CardImage } from '../../ui/CardImage.js';
+import { useState, type ReactNode } from 'react';
 
 /** The thing each tradition actually puts in your hands, drawn in that room's colours. */
 
-function Svg({ children }: { children: React.ReactNode }) {
+function Svg({ children }: { children: ReactNode }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 100 150" className="h-full w-full overflow-visible">
       {children}
     </svg>
+  );
+}
+
+/** The Moon from the Rider-Waite-Smith deck; drawn in line if the scan cannot load. */
+function TarotCard() {
+  const [failed, setFailed] = useState(false);
+  if (!failed) {
+    return (
+      <img
+        src="/cards/rws/major-18.webp"
+        alt="The Moon, from the Rider-Waite-Smith tarot"
+        className="mx-auto h-full w-auto rounded-md object-contain"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return (
+    <Svg>
+      <rect x="12" y="6" width="76" height="138" rx="5" fill="#f1e7c9" />
+      <rect x="17" y="11" width="66" height="128" rx="2" fill="#1b1740" stroke="#e3c27a" />
+      <text x="50" y="23" textAnchor="middle" fontSize="9" fill="#e3c27a" fontFamily="Cinzel, serif">
+        XVIII
+      </text>
+      <circle cx="50" cy="51" r="19" fill="#e3c27a" />
+      <circle cx="58" cy="46" r="17" fill="#1b1740" />
+      <path d="M18 92h9V74h10v18h4M82 92h-9V74H63v18h-4" fill="none" stroke="#b98cff" strokeWidth="1.5" />
+      <path d="M50 124c-12-9 12-18 0-32" fill="none" stroke="#e3c27a" strokeWidth="1.5" />
+      <path d="M18 118q16-8 32 0t32 0" fill="none" stroke="#b98cff" strokeWidth="1.5" />
+      <text x="50" y="134" textAnchor="middle" fontSize="8.5" fill="#f1e7c9" fontFamily="Cinzel, serif">
+        The Moon
+      </text>
+    </Svg>
   );
 }
 
@@ -64,23 +96,25 @@ const Slip = () => (
   </Svg>
 );
 
+/** A tall bamboo cylinder of thin flat lots, one worked higher than the rest. */
 const Sticks = () => (
   <Svg>
-    {[
-      [31, 34, -13],
-      [40, 28, -7],
-      [50, 6, -1],
-      [58, 32, 6],
-      [67, 38, 13],
-    ].map(([x, y, turn]) => (
-      <g key={x} transform={`rotate(${turn} ${x} 90)`}>
-        <rect x={x! - 3.5} y={y} width="7" height="70" rx="2" fill="#d9b97a" />
-        <rect x={x! - 3.5} y={y} width="7" height="12" rx="2" fill="#b3261c" />
-      </g>
-    ))}
-    <path d="M22 68h56l-4 74H26z" fill="#7a1b17" stroke="#e2b24e" strokeWidth="1.5" />
-    <path d="M23 80h54M25 130h50" stroke="#e2b24e" strokeWidth="3" />
-    <text x="50" y="113" textAnchor="middle" fontSize="22" fill="#e2b24e" fontFamily="'Songti TC', serif" lang="zh-Hant">
+    {[36, 40, 44, 48, 52, 56, 60, 64].map((x, i) => {
+      const risen = x === 52;
+      const top = risen ? 6 : [38, 32, 41, 34, 6, 30, 39, 35][i]!;
+      return (
+        <g key={x} transform={`rotate(${(x - 50) * 0.35} ${x} 120)`}>
+          <rect x={x - 1.6} y={top} width="3.2" height={120 - top} fill={risen ? '#f0d9a0' : '#cfae6e'} />
+          {risen && <rect x={x - 1.6} y={top} width="3.2" height="8" fill="#b3261c" />}
+        </g>
+      );
+    })}
+    <path d="M32 58h36v86a18 4 0 0 1-36 0z" fill="#a9803f" />
+    <ellipse cx="50" cy="58" rx="18" ry="3.5" fill="none" stroke="#d9b97a" strokeWidth="2" />
+    <path d="M38 63v82M62 63v82" stroke="#8a652d" strokeWidth="1" />
+    <path d="M32 76q18 4 36 0M32 130q18 4 36 0" fill="none" stroke="#5a3d17" strokeWidth="2.5" />
+    <rect x="43" y="84" width="14" height="38" fill="#7a1b17" />
+    <text x="50" y="108" textAnchor="middle" fontSize="12" fill="#f0d9a0" fontFamily="'Songti TC', serif" lang="zh-Hant">
       籤
     </text>
   </Svg>
@@ -118,15 +152,7 @@ const Stave = () => (
 export function DoorObject({ system }: { system: SystemId }) {
   switch (system) {
     case 'tarot':
-      return (
-        <CardImage
-          src="/cards/rws/major-18.webp"
-          alt="The Moon, from the Rider-Waite-Smith tarot"
-          fallbackLabel="The Moon"
-          loading="eager"
-          className="mx-auto h-full w-auto rounded-md object-contain"
-        />
-      );
+      return <TarotCard />;
     case 'lenormand':
       return <LenormandCard />;
     case 'iching':

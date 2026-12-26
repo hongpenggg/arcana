@@ -23,6 +23,12 @@ export default function OmikujiExperience() {
   const [fate, setFate] = useState<Fate>();
   const [attempt, setAttempt] = useState(0);
 
+  // Brings the slip into view once its drawer is opened.
+  const showSlip = useCallback((node: HTMLDivElement | null) => {
+    node?.scrollIntoView?.({ block: 'start' });
+    node?.focus({ preventScroll: true });
+  }, []);
+
   const draw = useCallback(() => {
     const seed = createSeed();
     setDrawn({ seed, result: engine.generate(engine.defaultOptions(), rngFromSeed(seed)) });
@@ -66,7 +72,9 @@ export default function OmikujiExperience() {
         {stage === 'slip' && found && drawn && (
           <>
             {question && <p className="omk-asked">You asked: {question}</p>}
-            <Slip slip={found.slip} provenance={found.collection.provenance} unfold />
+            <div ref={showSlip} tabIndex={-1} className="omk-taken">
+              <Slip slip={found.slip} provenance={found.collection.provenance} unfold />
+            </div>
 
             <section aria-labelledby="omk-fate" className="omk-rack-section">
               <h2 id="omk-fate">Tie it or keep it</h2>

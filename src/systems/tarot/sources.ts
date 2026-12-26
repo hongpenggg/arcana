@@ -3,6 +3,7 @@ import type { SourceRecord } from '../../core/types.js';
 export const sources: SourceRecord[] = [
   {
     id: 'tarot-waite-key',
+    basis: 'opened',
     title: 'The Pictorial Key to the Tarot',
     author: 'Arthur Edward Waite',
     year: '1911',
@@ -15,6 +16,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'tarot-decker-dummett',
+    basis: 'background',
     title: 'A Wicked Pack of Cards: The Origins of the Occult Tarot',
     author: 'Ronald Decker, Thierry Depaulis and Michael Dummett',
     year: '1996',
@@ -23,6 +25,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'tarot-dummett-game',
+    basis: 'background',
     title: 'The Game of Tarot',
     author: 'Michael Dummett',
     year: '1980',
@@ -31,6 +34,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'tarot-golden-dawn',
+    basis: 'background',
     title: 'The Golden Dawn',
     author: 'Israel Regardie (editor)',
     year: '1937 to 1940',
@@ -40,9 +44,30 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'tarot-art',
+    basis: 'own',
     title: 'Card images and their attribution file',
     author: 'Arcana Mystica',
     type: 'editorial',
     supports: 'The source and licence of each card image, listed per file in the repository.',
+  },
+  {
+    id: 'tarot-visconti',
+    basis: 'summary',
+    title: 'Visconti-Sforza Tarot',
+    author: 'Wikipedia contributors',
+    type: 'reference',
+    url: 'https://en.wikipedia.org/wiki/Visconti-Sforza_Tarot',
+    supports: 'The surviving and missing cards of the Visconti-Sforza pack and where they are held.',
+    notes: 'Seen only as a search summary.',
+  },
+  {
+    id: 'tarot-sola-busca',
+    basis: 'summary',
+    title: 'Sola Busca tarot',
+    author: 'Wikipedia contributors',
+    type: 'reference',
+    url: 'https://en.wikipedia.org/wiki/Sola_Busca_tarot',
+    supports: 'Photographs of the Sola Busca pack reaching the British Museum before Smith drew her cards.',
+    notes: 'Seen only as a search summary. Accounts give 1907 or 1908, and the resemblance of single cards is a visual comparison.',
   },
 ];

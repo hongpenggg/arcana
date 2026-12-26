@@ -7,8 +7,6 @@ export type Method = RunesResult['method'];
 export interface RunesOptions {
   method: Method;
   reversals: boolean;
-  /** Which places in the shuffled cloth the hand went to. Defaults to the first ones. */
-  picks?: number[];
 }
 
 export const COUNTS: Record<Method, number> = { one: 1, three: 3, five: 5 };
@@ -80,16 +78,12 @@ export const engine: OracleEngine<'runes', RunesOptions> = {
   defaultOptions: () => ({ method: 'three', reversals: false }),
   generate: (options, rng) => {
     const cloth = layCloth(options.reversals, rng);
-    const count = COUNTS[options.method];
-    const picks = options.picks ?? Array.from({ length: count }, (_, i) => i);
-    if (picks.length !== count || new Set(picks).size !== count || !picks.every((p) => cloth[p])) {
-      throw new RangeError(`Choose ${count} different staves from the cloth.`);
-    }
+    // The nth stave taken is the nth rune of the seeded order, so the seed alone reproduces the reading.
     return {
       systemId: 'runes',
       method: options.method,
       reversalsEnabled: options.reversals,
-      runes: picks.map((p) => ({ runeId: (cloth[p] as Stave).rune.id, reversed: (cloth[p] as Stave).reversed })),
+      runes: cloth.slice(0, COUNTS[options.method]).map((stave) => ({ runeId: stave.rune.id, reversed: stave.reversed })),
     };
   },
   validate,

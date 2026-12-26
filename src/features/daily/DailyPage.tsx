@@ -90,7 +90,7 @@ function Today({ date, onDrawn }: { date: string; onDrawn: () => void }) {
   }
 
   return (
-    <div>
+    <div className="max-w-3xl">
       <div className={turned ? 'daily-turn' : undefined}>
         <ResultBlock result={draw.result} />
       </div>

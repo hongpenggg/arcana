@@ -7,11 +7,11 @@ export const sources: SourceRecord[] = [
     author: 'Henry Cornelius Agrippa, translated by Robert Turner',
     year: '1655',
     type: 'primary-text',
-    url: 'http://tei.it.ox.ac.uk/tcp/Texts-HTML/free/A26/A26562.html',
+    url: 'https://en.wikisource.org/wiki/Fourth_Book_of_Occult_Philosophy/Of_Geomancy',
     accessed: '2026-12-26',
     licence: 'Public domain text',
-    supports: 'Planetary rulers, two schemes of zodiac signs, and the angular order of filling the houses.',
-    notes: 'The attribution of the Fourth Book to Agrippa is disputed. Its two sign lists disagree with each other.',
+    supports: 'Planetary rulers, two schemes of zodiac signs, and two orders of filling the houses.',
+    notes: 'The attribution of the Fourth Book to Agrippa is disputed. Its two sign lists disagree with each other. The first prints Puella where Puer appears to be meant, so no sign is given for Puer there.',
   },
   {
     id: 'geo-ibn-khaldun',
@@ -20,6 +20,7 @@ export const sources: SourceRecord[] = [
     year: 'written 1377; translation 1958',
     type: 'primary-text',
     supports: 'Sand divination as a known practice in the Arabic-speaking world, described by a critic of it.',
+    notes: 'Cited from general knowledge; not opened for this app.',
   },
   {
     id: 'geo-hugo',
@@ -28,8 +29,8 @@ export const sources: SourceRecord[] = [
     year: 'twelfth century',
     type: 'primary-text',
     url: 'https://medieval.bodleian.ox.ac.uk/catalog/work_2126',
-    accessed: '2026-12-26',
     supports: 'An early Latin treatise presented as a translation from Arabic.',
+    notes: 'Seen only as a search result; not opened for this app.',
   },
   {
     id: 'geo-greer',
@@ -38,6 +39,7 @@ export const sources: SourceRecord[] = [
     year: '2009',
     type: 'specialist',
     supports: 'Houses, and the four modes of perfection as used by modern practitioners.',
+    notes: 'Cited from general knowledge; not opened for this app.',
   },
   {
     id: 'geo-ambler',
@@ -46,9 +48,8 @@ export const sources: SourceRecord[] = [
     year: '2014',
     type: 'specialist',
     url: 'https://digitalambler.com/2014/06/05/more-about-geomantic-perfection/',
-    accessed: '2026-12-26',
     supports: 'Occupation, conjunction, mutation and translation.',
-    notes: 'Practitioners differ on the details.',
+    notes: 'Practitioners differ on the details. Seen only as a search result; not opened for this app.',
   },
   {
     id: 'geo-wikipedia-figures',
@@ -67,6 +68,7 @@ export const sources: SourceRecord[] = [
     year: '1997',
     type: 'academic',
     supports: 'Sikidy of Madagascar as a related but distinct practice with its own rules.',
+    notes: 'Cited from general knowledge; not opened for this app.',
   },
   {
     id: 'geo-editorial',

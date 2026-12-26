@@ -3,8 +3,10 @@ import { Link } from 'react-router';
 import { RoomShell } from '../../ui/RoomShell.js';
 import { SegmentedControl } from '../../ui/SegmentedControl.js';
 import { SourceList } from '../../ui/SourceList.js';
+import { artFor } from './art.js';
 import { Practice } from './Practice.js';
 import { Tutorial } from './Tutorial.js';
+import { makeCard } from './scarto/cards.js';
 import './games.css';
 
 export default function TarocchiPage() {
@@ -44,7 +46,12 @@ export default function TarocchiPage() {
           <li>It gives no special rule for the Fool in the last trick, so its player keeps it then too.</li>
           <li>You cannot make an illegal play, so there are no penalties for one.</li>
           <li>The loser traditionally pays the winners with a drink. No stakes are kept here.</li>
-          <li>The cards are drawn for this app from the Tarot de Marseille family, not the Piedmontese pack the game is usually played with.</li>
+          <li>
+            {artFor(makeCard('trumps', 1))
+              ? 'The pictures are from a Tarot de Marseille pack'
+              : 'The card faces are simple drawings made for this app, with trump names from the Marseilles pattern'}
+            , not the Piedmontese pack the game is usually played with.
+          </li>
           <li>The computer players follow a few fixed habits and see only their own cards and the cards already played.</li>
         </ul>
         <SourceList ids={['games-wiki-scarto', 'games-dummett-mcleod', 'core-dummett-game']} />

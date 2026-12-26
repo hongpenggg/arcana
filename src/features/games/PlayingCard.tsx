@@ -33,11 +33,12 @@ export function CardFace({ card }: { card: Card }) {
   return (
     <span className={`card-face card-${card.suit} ${art ? 'has-art' : ''}`} aria-hidden="true">
       {art && <img src={art} alt="" draggable={false} onError={() => setFailed(art)} />}
+      {!art && card.suit === 'trumps' && <span className="card-numeral">{cardIndex(card)}</span>}
       <span className="card-index">
         {cardIndex(card)}
         {card.suit !== 'trumps' && card.suit !== 'fool' && <SuitGlyph suit={card.suit} />}
       </span>
-      {!art && <SuitGlyph suit={card.suit} />}
+      {!art && card.suit !== 'trumps' && <SuitGlyph suit={card.suit} />}
     </span>
   );
 }

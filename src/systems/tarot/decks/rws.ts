@@ -27,7 +27,7 @@ export const rws: TarotDeck = {
     'Drawn by Pamela Colman Smith to the direction of Arthur Edward Waite and published in London by William Rider and Son in 1909. Both had belonged to the Hermetic Order of the Golden Dawn. Waite’s guide, The Pictorial Key to the Tarot, followed.',
   convention:
     'Numbered cards are read from their pictures as well as suit and number. Strength is 8 and Justice 11, an exchange of the older order. The meanings here are Arcana editorial text in the modern tradition that grew from this deck; Waite’s own short meanings are quoted separately.',
-  sourceIds: ['tarot-waite-key', 'tarot-decker-dummett', 'tarot-art'],
+  sourceIds: ['tarot-waite-key', 'tarot-decker-dummett', 'tarot-sola-busca', 'tarot-art'],
   suitNames: { wands: 'Wands', cups: 'Cups', swords: 'Swords', pentacles: 'Pentacles' },
   card: (id) => byId.get(id),
 };

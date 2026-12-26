@@ -1,0 +1,413 @@
+{
+ "rws": {
+  "creator": "Pamela Colman Smith",
+  "year": "1910",
+  "trim": 244,
+  "radius": 0.045,
+  "quality": 55,
+  "quality2x": 30,
+  "provenance": {
+   "name": "Rider-Waite-Smith, early printing (Commons labels it \"Pam-A\", 1910)",
+   "creator": "Pamela Colman Smith (1878-1951), under the direction of A. E. Waite",
+   "year": "1909",
+   "edition": "First published by William Rider & Son, London, in 1909; Commons dates this scan set 1910 and credits it to muzendo.jp/blog.",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck",
+   "licence": "Public domain",
+   "licenceBasis": "Commons tags the files PD-old-80-expired with the Public Domain Mark. United Kingdom: the artist died in 1951, so the life plus 70 years term has ended. United States: published in 1909, before 1931.",
+   "notes": "Not the recoloured 1971 U.S. Games edition. Later recolourings, redrawings and trade marks may be protected separately."
+  },
+  "cards": [
+   {
+    "id": "major-0",
+    "title": "File:RWS Tarot 00 Fool.jpg",
+    "name": "The Fool"
+   },
+   {
+    "id": "major-1",
+    "title": "File:RWS Tarot 01 Magician.jpg",
+    "name": "The Magician"
+   },
+   {
+    "id": "major-2",
+    "title": "File:RWS Tarot 02 High Priestess.jpg",
+    "name": "The High Priestess"
+   },
+   {
+    "id": "major-3",
+    "title": "File:RWS Tarot 03 Empress.jpg",
+    "name": "The Empress"
+   },
+   {
+    "id": "major-4",
+    "title": "File:RWS Tarot 04 Emperor.jpg",
+    "name": "The Emperor"
+   },
+   {
+    "id": "major-5",
+    "title": "File:RWS Tarot 05 Hierophant.jpg",
+    "name": "The Hierophant"
+   },
+   {
+    "id": "major-6",
+    "title": "File:RWS Tarot 06 Lovers.jpg",
+    "name": "The Lovers"
+   },
+   {
+    "id": "major-7",
+    "title": "File:RWS Tarot 07 Chariot.jpg",
+    "name": "The Chariot"
+   },
+   {
+    "id": "major-8",
+    "title": "File:RWS Tarot 08 Strength.jpg",
+    "name": "Strength"
+   },
+   {
+    "id": "major-9",
+    "title": "File:RWS Tarot 09 Hermit.jpg",
+    "name": "The Hermit"
+   },
+   {
+    "id": "major-10",
+    "title": "File:RWS Tarot 10 Wheel of Fortune.jpg",
+    "name": "Wheel of Fortune"
+   },
+   {
+    "id": "major-11",
+    "title": "File:RWS Tarot 11 Justice.jpg",
+    "name": "Justice"
+   },
+   {
+    "id": "major-12",
+    "title": "File:RWS Tarot 12 Hanged Man.jpg",
+    "name": "The Hanged Man"
+   },
+   {
+    "id": "major-13",
+    "title": "File:RWS Tarot 13 Death.jpg",
+    "name": "Death"
+   },
+   {
+    "id": "major-14",
+    "title": "File:RWS Tarot 14 Temperance.jpg",
+    "name": "Temperance"
+   },
+   {
+    "id": "major-15",
+    "title": "File:RWS Tarot 15 Devil.jpg",
+    "name": "The Devil"
+   },
+   {
+    "id": "major-16",
+    "title": "File:RWS Tarot 16 Tower.jpg",
+    "name": "The Tower"
+   },
+   {
+    "id": "major-17",
+    "title": "File:RWS Tarot 17 Star.jpg",
+    "name": "The Star"
+   },
+   {
+    "id": "major-18",
+    "title": "File:RWS Tarot 18 Moon.jpg",
+    "name": "The Moon"
+   },
+   {
+    "id": "major-19",
+    "title": "File:RWS Tarot 19 Sun.jpg",
+    "name": "The Sun"
+   },
+   {
+    "id": "major-20",
+    "title": "File:RWS Tarot 20 Judgement.jpg",
+    "name": "Judgement"
+   },
+   {
+    "id": "major-21",
+    "title": "File:RWS Tarot 21 World.jpg",
+    "name": "The World"
+   },
+   {
+    "id": "cups-1",
+    "title": "File:Cups01.jpg",
+    "name": "Ace of Cups"
+   },
+   {
+    "id": "cups-2",
+    "title": "File:Cups02.jpg",
+    "name": "Two of Cups"
+   },
+   {
+    "id": "cups-3",
+    "title": "File:Cups03.jpg",
+    "name": "Three of Cups"
+   },
+   {
+    "id": "cups-4",
+    "title": "File:Cups04.jpg",
+    "name": "Four of Cups"
+   },
+   {
+    "id": "cups-5",
+    "title": "File:Cups05.jpg",
+    "name": "Five of Cups"
+   },
+   {
+    "id": "cups-6",
+    "title": "File:Cups06.jpg",
+    "name": "Six of Cups"
+   },
+   {
+    "id": "cups-7",
+    "title": "File:Cups07.jpg",
+    "name": "Seven of Cups"
+   },
+   {
+    "id": "cups-8",
+    "title": "File:Cups08.jpg",
+    "name": "Eight of Cups"
+   },
+   {
+    "id": "cups-9",
+    "title": "File:Cups09.jpg",
+    "name": "Nine of Cups"
+   },
+   {
+    "id": "cups-10",
+    "title": "File:Cups10.jpg",
+    "name": "Ten of Cups"
+   },
+   {
+    "id": "cups-11",
+    "title": "File:Cups11.jpg",
+    "name": "Page of Cups"
+   },
+   {
+    "id": "cups-12",
+    "title": "File:Cups12.jpg",
+    "name": "Knight of Cups"
+   },
+   {
+    "id": "cups-13",
+    "title": "File:Cups13.jpg",
+    "name": "Queen of Cups"
+   },
+   {
+    "id": "cups-14",
+    "title": "File:Cups14.jpg",
+    "name": "King of Cups"
+   },
+   {
+    "id": "wands-1",
+    "title": "File:Wands01.jpg",
+    "name": "Ace of Wands"
+   },
+   {
+    "id": "wands-2",
+    "title": "File:Wands02.jpg",
+    "name": "Two of Wands"
+   },
+   {
+    "id": "wands-3",
+    "title": "File:Wands03.jpg",
+    "name": "Three of Wands"
+   },
+   {
+    "id": "wands-4",
+    "title": "File:Wands04.jpg",
+    "name": "Four of Wands"
+   },
+   {
+    "id": "wands-5",
+    "title": "File:Wands05.jpg",
+    "name": "Five of Wands"
+   },
+   {
+    "id": "wands-6",
+    "title": "File:Wands06.jpg",
+    "name": "Six of Wands"
+   },
+   {
+    "id": "wands-7",
+    "title": "File:Wands07.jpg",
+    "name": "Seven of Wands"
+   },
+   {
+    "id": "wands-8",
+    "title": "File:Wands08.jpg",
+    "name": "Eight of Wands"
+   },
+   {
+    "id": "wands-9",
+    "title": "File:Wands09.jpg",
+    "name": "Nine of Wands"
+   },
+   {
+    "id": "wands-10",
+    "title": "File:Wands10.jpg",
+    "name": "Ten of Wands"
+   },
+   {
+    "id": "wands-11",
+    "title": "File:Wands11.jpg",
+    "name": "Page of Wands"
+   },
+   {
+    "id": "wands-12",
+    "title": "File:Wands12.jpg",
+    "name": "Knight of Wands"
+   },
+   {
+    "id": "wands-13",
+    "title": "File:Wands13.jpg",
+    "name": "Queen of Wands"
+   },
+   {
+    "id": "wands-14",
+    "title": "File:Wands14.jpg",
+    "name": "King of Wands"
+   },
+   {
+    "id": "swords-1",
+    "title": "File:Swords01.jpg",
+    "name": "Ace of Swords"
+   },
+   {
+    "id": "swords-2",
+    "title": "File:Swords02.jpg",
+    "name": "Two of Swords"
+   },
+   {
+    "id": "swords-3",
+    "title": "File:Swords03.jpg",
+    "name": "Three of Swords"
+   },
+   {
+    "id": "swords-4",
+    "title": "File:Swords04.jpg",
+    "name": "Four of Swords"
+   },
+   {
+    "id": "swords-5",
+    "title": "File:Swords05.jpg",
+    "name": "Five of Swords"
+   },
+   {
+    "id": "swords-6",
+    "title": "File:Swords06.jpg",
+    "name": "Six of Swords"
+   },
+   {
+    "id": "swords-7",
+    "title": "File:Swords07.jpg",
+    "name": "Seven of Swords"
+   },
+   {
+    "id": "swords-8",
+    "title": "File:Swords08.jpg",
+    "name": "Eight of Swords"
+   },
+   {
+    "id": "swords-9",
+    "title": "File:Swords09.jpg",
+    "name": "Nine of Swords"
+   },
+   {
+    "id": "swords-10",
+    "title": "File:Swords10.jpg",
+    "name": "Ten of Swords"
+   },
+   {
+    "id": "swords-11",
+    "title": "File:Swords11.jpg",
+    "name": "Page of Swords"
+   },
+   {
+    "id": "swords-12",
+    "title": "File:Swords12.jpg",
+    "name": "Knight of Swords"
+   },
+   {
+    "id": "swords-13",
+    "title": "File:Swords13.jpg",
+    "name": "Queen of Swords"
+   },
+   {
+    "id": "swords-14",
+    "title": "File:Swords14.jpg",
+    "name": "King of Swords"
+   },
+   {
+    "id": "pentacles-1",
+    "title": "File:Pents01.jpg",
+    "name": "Ace of Pentacles"
+   },
+   {
+    "id": "pentacles-2",
+    "title": "File:Pents02.jpg",
+    "name": "Two of Pentacles"
+   },
+   {
+    "id": "pentacles-3",
+    "title": "File:Pents03.jpg",
+    "name": "Three of Pentacles"
+   },
+   {
+    "id": "pentacles-4",
+    "title": "File:Pents04.jpg",
+    "name": "Four of Pentacles"
+   },
+   {
+    "id": "pentacles-5",
+    "title": "File:Pents05.jpg",
+    "name": "Five of Pentacles"
+   },
+   {
+    "id": "pentacles-6",
+    "title": "File:Pents06.jpg",
+    "name": "Six of Pentacles"
+   },
+   {
+    "id": "pentacles-7",
+    "title": "File:Pents07.jpg",
+    "name": "Seven of Pentacles"
+   },
+   {
+    "id": "pentacles-8",
+    "title": "File:Pents08.jpg",
+    "name": "Eight of Pentacles"
+   },
+   {
+    "id": "pentacles-9",
+    "title": "File:Pents09.jpg",
+    "name": "Nine of Pentacles"
+   },
+   {
+    "id": "pentacles-10",
+    "title": "File:Pents10.jpg",
+    "name": "Ten of Pentacles"
+   },
+   {
+    "id": "pentacles-11",
+    "title": "File:Pents11.jpg",
+    "name": "Page of Pentacles"
+   },
+   {
+    "id": "pentacles-12",
+    "title": "File:Pents12.jpg",
+    "name": "Knight of Pentacles"
+   },
+   {
+    "id": "pentacles-13",
+    "title": "File:Pents13.jpg",
+    "name": "Queen of Pentacles"
+   },
+   {
+    "id": "pentacles-14",
+    "title": "File:Pents14.jpg",
+    "name": "King of Pentacles"
+   }
+  ],
+  "width2x": 720
+ }
+}

@@ -19,12 +19,10 @@ describe('rune engine', () => {
     }
   });
 
-  it('maps chosen places in the cloth to positions in the order chosen', () => {
-    const all = engine.generate({ method: 'five', reversals: false, picks: [0, 1, 2, 3, 4] }, rngFromSeed(seed));
-    const swapped = engine.generate({ method: 'three', reversals: false, picks: [4, 0, 2] }, rngFromSeed(seed));
-    expect(swapped.runes).toEqual([all.runes[4], all.runes[0], all.runes[2]]);
-    expect(() => engine.generate({ method: 'three', reversals: false, picks: [1, 1, 2] }, rngFromSeed(seed))).toThrow(RangeError);
-    expect(() => engine.generate({ method: 'one', reversals: false, picks: [24] }, rngFromSeed(seed))).toThrow(RangeError);
+  it('takes the seeded order from the front, so position n is the nth rune for every method', () => {
+    const five = engine.generate({ method: 'five', reversals: true }, rngFromSeed(seed));
+    expect(engine.generate({ method: 'three', reversals: true }, rngFromSeed(seed)).runes).toEqual(five.runes.slice(0, 3));
+    expect(engine.generate({ method: 'one', reversals: true }, rngFromSeed(seed)).runes).toEqual(five.runes.slice(0, 1));
   });
 
   it('has reversals off by default and never reverses a symmetrical rune', () => {

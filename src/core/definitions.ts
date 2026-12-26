@@ -166,7 +166,7 @@ export const definitions: OracleSystemDefinition[] = [
     alternateNames: ['Rune casting', 'Elder Futhark'],
     classifications: ['modern-interpretive-practice'],
     origin: 'Germanic-speaking Europe; divinatory system modern',
-    period: 'Script from about the second century; this way of casting from the twentieth',
+    period: 'Script attested from the second century, possibly earlier; this way of casting from the twentieth',
     culturalContext:
       'Runes were alphabets used to write Germanic languages. No surviving source explains how, or whether, they were cast to answer questions. The meanings used by readers today are modern.',
     readingType: '24 stones or staves marked with the Elder Futhark',

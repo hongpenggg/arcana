@@ -51,6 +51,7 @@ export const sources: SourceRecord[] = [
     year: '1987',
     type: 'academic',
     supports: 'Reconstructed names and what is uncertain about them.',
+    notes: 'Cited from general knowledge; not opened for this app.',
   },
   {
     id: 'rune-blum',
@@ -59,8 +60,8 @@ export const sources: SourceRecord[] = [
     year: '1982',
     type: 'specialist',
     url: 'https://openlibrary.org/works/OL605560W',
-    accessed: '2026-12-26',
     supports: 'The popular modern casting practice and the blank rune, which this app leaves out.',
+    notes: 'Seen only as a search result; not opened for this app.',
   },
   {
     id: 'rune-armanen',
@@ -69,6 +70,7 @@ export const sources: SourceRecord[] = [
     year: '1908',
     type: 'primary-text',
     supports: 'The invented eighteen-sign Armanen row, which is not the Elder Futhark.',
+    notes: 'Cited from general knowledge; not opened for this app.',
   },
   {
     id: 'rune-adl',
@@ -76,8 +78,8 @@ export const sources: SourceRecord[] = [
     author: 'Anti-Defamation League',
     type: 'reference',
     url: 'https://www.adl.org/resources/hate-symbol/othala-rune',
-    accessed: '2026-12-26',
     supports: 'Nazi and white supremacist use of some runes, and that context decides meaning.',
+    notes: 'Seen only as a search result; not opened for this app.',
   },
   {
     id: 'rune-editorial',
