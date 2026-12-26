@@ -88,10 +88,12 @@ export default function TarotExperience() {
   const phase: Phase = !reading ? 'choose' : dealt < total ? 'draw' : turned < total ? 'turn' : 'done';
   const spread = reading ? canonicalSpread(reading.result.spread) : setup.spread;
 
-  const pick = (index: number, from: DOMRect) => {
+  const pick = (index: number, from: DOMRect, byKeyboard: boolean) => {
     if (!reading || dealt >= total || reading.picked.includes(index)) return;
     if (!reduced) setFlight({ index: dealt, from });
     setReading({ ...reading, picked: [...reading.picked, index] });
+    // The fan goes after the last card, so keyboard focus moves up to the spread.
+    if (byKeyboard && dealt + 1 === total) status.current?.focus();
   };
 
   const drawForMe = () => {
@@ -100,6 +102,8 @@ export default function TarotExperience() {
     for (let i = 0; picked.length < total; i++) if (!picked.includes(i)) picked.push(i);
     setFlight(undefined);
     setReading({ ...reading, picked });
+    // This button goes too once the spread is full.
+    status.current?.focus();
   };
 
   const turn = (index: number) => {

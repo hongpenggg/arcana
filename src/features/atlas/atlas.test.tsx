@@ -39,6 +39,12 @@ describe('atlas data', () => {
     expect([...inUse].filter((slug) => !resolveSymbol(slug))).toEqual([]);
   });
 
+  it('gives every tarot and Lenormand card tag an entry, alias or motif page', () => {
+    const tags = new Set([...tarot.flatMap((card) => card.atlas), ...lenormand.flatMap((card) => card.symbols)]);
+    expect(new Set(tarot.flatMap((card) => card.atlas)).size).toBeGreaterThan(90);
+    expect([...tags].filter((slug) => !resolveSymbol(slug))).toEqual([]);
+  });
+
   it('points aliases at real pages and lists no unused or shadowed motif', () => {
     for (const [from, to] of Object.entries(ALIASES)) expect(resolveSymbol(to), `${from} to ${to}`).toBeDefined();
     const slugs = new Set(symbols.map((s) => s.slug));

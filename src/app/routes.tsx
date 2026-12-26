@@ -1,12 +1,12 @@
 import { lazy, type ReactNode } from 'react';
 import { getDefinition } from '../core/definitions.js';
 import { isSystemId } from '../registry.js';
+import NotFoundPage from './NotFoundPage.js';
 import { EncyclopediaPage, OraclePage } from './SystemPages.js';
 
 const HomePage = lazy(() => import('./home/HomePage.js'));
 const LibraryPage = lazy(() => import('./LibraryPage.js'));
 const EncyclopediaIndexPage = lazy(() => import('./EncyclopediaIndexPage.js'));
-const NotFoundPage = lazy(() => import('./NotFoundPage.js'));
 const CrossroadsPage = lazy(() => import('../features/crossroads/CrossroadsPage.js'));
 const AtlasPage = lazy(() => import('../features/atlas/AtlasPage.js'));
 const SymbolPage = lazy(() => import('../features/atlas/SymbolPage.js'));

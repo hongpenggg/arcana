@@ -2,6 +2,7 @@
 import { createSeed, rngFromSeed } from '../../core/random.js';
 import type { ReadingSession, TarotResult } from '../../core/types.js';
 import { loadEngineFor } from '../../registry.js';
+import { offeredDeckIds } from '../../systems/tarot/art.js';
 import { addDailyEntry, getDailyEntry } from '../../storage/entries.js';
 import { toStorageError } from '../../storage/errors.js';
 import { getPreferences } from '../../storage/preferences.js';
@@ -43,7 +44,8 @@ export async function drawFor(date: string): Promise<DailyDraw> {
   }
   const engine = await loadEngineFor('tarot');
   const { tarotDeck, reversalsEnabled } = getPreferences();
-  const options: TarotOptions = { deckId: tarotDeck, spread: builtInSpread('single')!, reversalsEnabled };
+  const deckId = offeredDeckIds().includes(tarotDeck) ? tarotDeck : 'rws';
+  const options: TarotOptions = { deckId, spread: builtInSpread('single')!, reversalsEnabled };
   const seed = createSeed();
   const result = engine.generate(options, rngFromSeed(seed)) as TarotResult;
   const method = engine.summarise(result).method;

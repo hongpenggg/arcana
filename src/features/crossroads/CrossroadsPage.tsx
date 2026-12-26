@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { getDefinition } from '../../core/definitions.js';
 import { interpret, InterpretError } from '../../core/interpretClient.js';
 import { LIMITS } from '../../core/limits.js';
-import type { CrossroadsSession, InterpretRequest, SystemId } from '../../core/types.js';
+import type { InterpretRequest, SystemId } from '../../core/types.js';
 import { addEntry, updateEntry, type EntryPatch } from '../../storage/entries.js';
 import { toStorageError } from '../../storage/errors.js';
 import { getPreferences } from '../../storage/preferences.js';
@@ -89,7 +89,7 @@ function Session({ onRestart }: { onRestart: () => void }) {
   // Once saved, the entry follows interpretations and the comparison as they arrive.
   useEffect(() => {
     if (!entryId) return;
-    const patch: EntryPatch & Pick<CrossroadsSession, 'readings'> = {
+    const patch: EntryPatch = {
       readings: savedReadings(casts, texts),
       synthesis: synthesis.text,
     };

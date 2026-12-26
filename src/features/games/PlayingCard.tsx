@@ -28,11 +28,22 @@ export function cardIndex(card: Card): string {
 /** The face only; the name is supplied by whatever wraps it. */
 export function CardFace({ card }: { card: Card }) {
   const [failed, setFailed] = useState<string | null>(null);
-  const src = artFor(card);
-  const art = src !== null && failed !== src ? src : null;
+  const picture = artFor(card);
+  const art = picture && failed !== picture.file ? picture : undefined;
   return (
     <span className={`card-face card-${card.suit} ${art ? 'has-art' : ''}`} aria-hidden="true">
-      {art && <img src={art} alt="" draggable={false} onError={() => setFailed(art)} />}
+      {art && (
+        <img
+          src={art.file}
+          alt=""
+          width={art.width}
+          height={art.height}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          onError={() => setFailed(art.file)}
+        />
+      )}
       {!art && card.suit === 'trumps' && <span className="card-numeral">{cardIndex(card)}</span>}
       <span className="card-index">
         {cardIndex(card)}

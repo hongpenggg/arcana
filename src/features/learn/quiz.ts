@@ -1,5 +1,6 @@
 /** Quiz questions built from the systems' own data. Pure: the same seed gives the same round. */
 import { randomInt, shuffle } from '../../core/random.js';
+import { symbols, type AtlasSymbol } from '../atlas/data/index.js';
 import type { GeomanticPattern, Rng } from '../../core/types.js';
 import { FIGURES } from '../../systems/geomancy/data.js';
 import { hexagrams, trigrams, type Hexagram } from '../../systems/iching/data.js';
@@ -26,7 +27,7 @@ export interface Question {
   sourceIds?: string[];
 }
 
-export type TopicId = 'tarot-cards' | 'tarot-meanings' | 'tarot-orientation' | 'lenormand' | 'figures' | 'trigrams' | 'hexagrams' | 'history';
+export type TopicId = 'tarot-cards' | 'tarot-meanings' | 'tarot-orientation' | 'lenormand' | 'figures' | 'trigrams' | 'hexagrams' | 'symbols' | 'history';
 
 export interface Topic {
   id: TopicId;
@@ -167,6 +168,30 @@ function hexagramStructure(id: string, rng: Rng): Question {
   };
 }
 
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Removes the symbol's own names, and their plurals, so the passage does not answer the question. */
+export function maskSymbol(text: string, symbol: Pick<AtlasSymbol, 'name' | 'altNames'>): string {
+  return [symbol.name, ...symbol.altNames]
+    .flatMap((name) => [name, name.replace(/^The /, '')])
+    .sort((a, b) => b.length - a.length)
+    .reduce((out, name) => out.replace(new RegExp(`\\b${escape(name)}(?:es|s|’s|'s)?\\b`, 'gi'), '(the symbol)'), text);
+}
+
+function symbolInHistory(slug: string, rng: Rng): Question {
+  const symbol = symbols.find((s) => s.slug === slug)!;
+  // A related symbol shares too much of the story to be a fair wrong answer.
+  const others = pick(rng, symbols.filter((s) => s !== symbol && !symbol.related.includes(s.slug)), 3).map((s) => s.name);
+  return {
+    itemId: slug,
+    prompt: `Which symbol is this passage about? “${maskSymbol(symbol.history, symbol)}”`,
+    ...mix(rng, symbol.name, others),
+    explanation: `${symbol.name}, ${symbol.contexts.join(', ')}; ${symbol.period.charAt(0).toLowerCase()}${symbol.period.slice(1)}. ${symbol.history}`,
+    link: { to: `/atlas/${symbol.slug}`, label: `Read about this symbol: ${symbol.name}` },
+    sourceIds: symbol.sourceIds,
+  };
+}
+
 function history(id: string, rng: Rng): Question {
   const q = HISTORY_QUESTIONS.find((h) => h.id === id)!;
   const [right, ...wrong] = q.choices;
@@ -188,6 +213,7 @@ export const TOPICS: Topic[] = [
   { id: 'figures', name: 'Geomantic figures', description: 'Read the sixteen figures from their points.', achievement: 'Knows the sixteen figures', items: FIGURES.map((f) => f.id), question: figure },
   { id: 'trigrams', name: 'The eight trigrams', description: 'The three-line figures of the Yijing.', achievement: 'Knows the eight trigrams', items: trigrams.map((t) => t.id), question: trigram },
   { id: 'hexagrams', name: 'Hexagram structure', description: 'See the two trigrams inside six lines.', achievement: 'Can take apart all sixty-four hexagrams', items: hexagrams.map((h) => h.id), question: hexagramStructure },
+  { id: 'symbols', name: 'Symbols in history', description: 'Match a symbol to what it has meant in particular times and places.', achievement: 'Can place every Atlas symbol in its history', items: symbols.map((s) => s.slug), question: symbolInHistory },
   { id: 'history', name: 'History', description: 'Where these practices came from, with sources.', achievement: 'Has the history straight', items: HISTORY_QUESTIONS.map((h) => h.id), question: history },
 ];
 

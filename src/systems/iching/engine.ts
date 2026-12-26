@@ -3,7 +3,7 @@ import { castLines, HEADS, TAILS, toResult, type CastMethod } from './cast.js';
 import type { Hexagram } from './data.js';
 import { lineLabel, lineName, readCast, usesExtraLine, zhuXiEmphasis, type Passage as Pointer } from './reading.js';
 import { isYang } from './relations.js';
-import { hexagramText, type Passage } from './text.js';
+import type { HexagramText, Passage } from './text.js';
 
 export interface IChingOptions {
   method: CastMethod;
@@ -75,39 +75,49 @@ function summarise(result: IChingResult) {
   return { headline, method: methodName(result.method), items, searchText };
 }
 
-function buildContext(result: IChingResult): string {
+/**
+ * The reading written out for the interpreter. With `textOf` it quotes the passages; without it, it names them only.
+ * The source text is large, so the browser's engine leaves it out and `context.ts` supplies it on the server.
+ */
+export function contextFor(result: IChingResult, textOf?: (number: number) => HexagramText): string {
   const cast = readCast(result);
   const { primary, relating, changing } = cast;
-  const text = hexagramText(primary.number);
   const out: string[] = [
     'I Ching (易經, Zhouyi). Chinese received text and James Legge’s 1882 translation are historical sources; lines marked "Arcana" are modern editorial paraphrase. Changing lines are read with the usual modern approach unless stated.',
     `Method: ${methodName(result.method)}. Lines bottom to top: ${result.lines.join(' ')} (6 old yin, 7 young yang, 8 young yin, 9 old yang).`,
     `\nFirst hexagram: ${title(primary)} (${trigramLine(primary)})`,
+  ];
+  const passages = (number: number, pick: (text: HexagramText) => string[]) => {
+    if (textOf) out.push(...pick(textOf(number)));
+  };
+  passages(primary.number, (text) => [
     quote('Judgment', text.judgment),
     `  Arcana: ${text.judgment.note}`,
     quote('Image (大象)', text.image),
     `  Arcana: ${text.image.note}`,
-  ];
+  ]);
   if (!changing.length) {
     out.push('\nNo changing lines, so there is no relating hexagram.');
   } else {
     out.push('\nChanging lines:');
     for (const n of changing) {
-      out.push(quote(`${lineName(n)} (${lineLabel(n, isYang(result.lines[n - 1]!))})`, text.lines[n - 1]!));
-      out.push(`  Arcana: ${text.lines[n - 1]!.note}`);
+      const label = `${lineName(n)} (${lineLabel(n, isYang(result.lines[n - 1]!))})`;
+      if (!textOf) out.push(label);
+      passages(primary.number, (text) => [quote(label, text.lines[n - 1]!), `  Arcana: ${text.lines[n - 1]!.note}`]);
     }
-    if (usesExtraLine(cast) && text.extra) {
-      out.push(quote('All lines changing', text.extra), `  Arcana: ${text.extra.note}`);
+    if (usesExtraLine(cast)) {
+      passages(primary.number, (text) =>
+        text.extra ? [quote('All lines changing', text.extra), `  Arcana: ${text.extra.note}`] : [],
+      );
     }
   }
   if (relating) {
-    const r = hexagramText(relating.number);
-    out.push(
-      `\nRelating hexagram (formed when the changing lines turn over): ${title(relating)} (${trigramLine(relating)})`,
-      quote('Judgment', r.judgment),
-      `  Arcana: ${r.judgment.note}`,
-      quote('Image (大象)', r.image),
-    );
+    out.push(`\nRelating hexagram (formed when the changing lines turn over): ${title(relating)} (${trigramLine(relating)})`);
+    passages(relating.number, (text) => [
+      quote('Judgment', text.judgment),
+      `  Arcana: ${text.judgment.note}`,
+      quote('Image (大象)', text.image),
+    ]);
   }
   const emphasis = zhuXiEmphasis(result);
   out.push(
@@ -116,9 +126,9 @@ function buildContext(result: IChingResult): string {
       .join('; ')}.`,
   );
   // Line texts of the relating hexagram are only quoted when Zhu Xi's rules point to them.
-  for (const p of emphasis.passages) {
-    if (relating && p.hexagram === relating.number && typeof p.part === 'number') {
-      out.push(quote(`${lineName(p.part)} of ${relating.number}`, hexagramText(relating.number).lines[p.part - 1]!));
+  for (const { hexagram, part } of emphasis.passages) {
+    if (relating && hexagram === relating.number && typeof part === 'number') {
+      passages(relating.number, (text) => [quote(`${lineName(part)} of ${relating.number}`, text.lines[part - 1]!)]);
     }
   }
   return out.join('\n');
@@ -133,5 +143,5 @@ export const engine: OracleEngine<'iching', IChingOptions> = {
   },
   validate,
   summarise,
-  buildContext,
+  buildContext: (result) => contextFor(result),
 };

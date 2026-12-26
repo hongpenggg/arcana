@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { createSeed, rngFromSeed } from '../../core/random.js';
 import { Button, ClassificationNote, QuestionField, ReadingAftermath, RoomShell, SourceList } from '../../ui/index.js';
@@ -7,10 +7,13 @@ import { Coins } from './Coins.js';
 import { Figure } from './Figure.js';
 import { lineName } from './reading.js';
 import { isChanging } from './relations.js';
-import ResultView from './ResultView.js';
 import { IChingSources } from './sourceIds.js';
 import { Stalks } from './Stalks.js';
 import './styles.css';
+
+// The result view carries the book's text, so it is fetched once a cast begins, not with the room.
+const loadResultView = () => import('./ResultView.js');
+const ResultView = lazy(loadResultView);
 
 const METHODS: { id: CastMethod; name: string; how: string }[] = [
   {
@@ -46,6 +49,8 @@ export default function Experience() {
   const result = useMemo(() => session && toResult(session.method, session.casts), [session]);
 
   const begin = () => {
+    // Fetched while the lines are cast; if it fails here, rendering it tries again and reports the error.
+    loadResultView().catch(() => undefined);
     const seed = createSeed();
     setSession({ seed, method, question: question.trim(), casts: castLines(method, rngFromSeed(seed)) });
     setDone(0);
@@ -203,13 +208,15 @@ export default function Experience() {
         </div>
       ) : (
         <div className="space-y-10">
-          <ResultView result={result} animate />
-          <ReadingAftermath
-            result={result}
-            seed={session.seed}
-            question={session.question}
-            method={session.method}
-          />
+          <Suspense fallback={<p>Opening the book…</p>}>
+            <ResultView result={result} animate />
+            <ReadingAftermath
+              result={result}
+              seed={session.seed}
+              question={session.question}
+              method={session.method}
+            />
+          </Suspense>
           <Button variant="quiet" onClick={restart}>
             Start again
           </Button>

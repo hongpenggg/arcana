@@ -7,7 +7,7 @@
 Originals are taken from upload.wikimedia.org one at a time (they are CDN cached),
 and metadata is read from the Commons API in batches. Needs Pillow.
 """
-import hashlib, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import filecmp, hashlib, html, json, os, re, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,7 +67,15 @@ def trim_box(im, threshold):
     return (cols.index(True), rows.index(True), w - cols[::-1].index(True), h - rows[::-1].index(True))
 
 
-def encode(src, dest, width, quality, radius):
+def publish(data_path, dest):
+    """Put a finished file in place in one step, so readers never see a partial image."""
+    if os.path.exists(dest) and filecmp.cmp(data_path, dest, shallow=False):
+        return
+    shutil.copyfile(data_path, dest + '.part')
+    os.replace(dest + '.part', dest)
+
+
+def encode(src, dest, width, quality, radius, work):
     w = min(width, src.width)
     im = src.resize((w, round(src.height * w / src.width)), Image.LANCZOS)
     if radius:
@@ -75,7 +83,9 @@ def encode(src, dest, width, quality, radius):
         ImageDraw.Draw(big).rounded_rectangle((0, 0, big.width - 1, big.height - 1), radius=int(big.width * radius), fill=255)
         im = im.convert('RGBA')
         im.putalpha(big.resize(im.size, Image.LANCZOS))
-    im.save(dest, 'WEBP', quality=quality, method=6)
+    staged = os.path.join(work, 'staged-' + os.path.basename(dest))
+    im.save(staged, 'WEBP', quality=quality, method=6)
+    publish(staged, dest)
     return im.size
 
 
@@ -107,8 +117,8 @@ def build(deck, cache):
             im = im.crop(tuple(card['crop']))
         if cfg.get('trim'):
             im = im.crop(trim_box(im, cfg['trim']))
-        size = encode(im, os.path.join(out_dir, card['id'] + '.webp'), cfg.get('width', 420), cfg.get('quality', 72), cfg.get('radius', 0))
-        size2x = encode(im, os.path.join(out_dir, card['id'] + '@2x.webp'), cfg.get('width2x', 800), cfg.get('quality2x', 68), cfg.get('radius', 0))
+        size = encode(im, os.path.join(out_dir, card['id'] + '.webp'), cfg.get('width', 420), cfg.get('quality', 72), cfg.get('radius', 0), cache)
+        size2x = encode(im, os.path.join(out_dir, card['id'] + '@2x.webp'), cfg.get('width2x', 800), cfg.get('quality2x', 68), cfg.get('radius', 0), cache)
         info = meta[title]
         ext = info['extmetadata']
         get = lambda key: plain(ext.get(key, {}).get('value', ''))

@@ -127,7 +127,7 @@ export default function InterpretPage() {
                 </h2>
                 <p className="mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">{own}</p>
                 <p className="mt-3 text-sm text-muted">
-                  This stays on this page only. To keep it, copy it into the notes of the saved entry.
+                  Save to Grimoire below keeps this in the notes of the entry. Until then it stays on this page only.
                 </p>
               </section>
               <section aria-labelledby="theirs" className="mt-8">
@@ -148,7 +148,9 @@ export default function InterpretPage() {
                   )}
                 </div>
               </section>
-              <ReadingAftermath result={laid.result} seed={laid.seed} question={question} method={laid.result.systemId === 'tarot' ? canonicalSpread(laid.result.spread).name : 'Line of three'} />
+              <ReadingAftermath result={laid.result} seed={laid.seed} question={question} method={laid.result.systemId === 'tarot' ? canonicalSpread(laid.result.spread).name : 'Line of three'}
+                notes={own}
+              />
             </>
           )}
           <Button variant="quiet" className="mt-6" onClick={restart}>

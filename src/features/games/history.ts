@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
       'An earlier experiment is known only from a description. Between about 1418 and 1425 Martiano da Tortona described a pack made for Duke Filippo Maria Visconti with sixteen trumps showing Roman gods.',
     ],
     sourceIds: ['core-dummett-game', 'core-wicked-pack', 'games-wiki-games'],
-    cards: { ids: ['major-7', 'major-10', 'major-13'], caption: 'The Chariot, the Wheel and Death, in a later French design.' },
+    cards: { ids: ['major-7', 'major-10', 'major-13'], caption: 'The Chariot, the Wheel and Death, in a much later design.' },
   },
   {
     when: 'About 1450',
@@ -54,7 +54,7 @@ export const CHAPTERS: Chapter[] = [
       'During the Italian Wars the French took Milan, and the game travelled with soldiers and traders into France and Switzerland. French card makers settled on the pattern now called the Tarot de Marseille. That name is much later: the historian Romain Merlin used it in 1856.',
     ],
     sourceIds: ['core-dummett-game', 'games-wiki-games'],
-    cards: { ids: ['major-1', 'major-19', 'major-21'], caption: 'The Magician, the Sun and the World in the Marseilles pattern.' },
+    cards: { ids: ['major-1', 'major-19', 'major-21'], caption: 'The Magician, the Sun and the World, in a much later design.' },
   },
   {
     when: '1700s',

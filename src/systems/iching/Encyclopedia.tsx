@@ -110,6 +110,14 @@ function Index() {
             </table>
           </div>
         )}
+        <section className="max-w-reading">
+          <h2 className="font-display text-xl">How the translation was checked</h2>
+          <p className="mt-2">
+            Legge’s English comes from a scan of the 1882 edition on Wikisource, much of it not yet proofread there. Arcana read
+            every judgment, image and line text once for scanning damage and compared doubtful places with other pages of the same
+            edition where it could. It was not checked against the page images, so small errors may remain.
+          </p>
+        </section>
         <section>
           <h2 className="font-display text-xl">Sources</h2>
           <SourceList ids={IChingSources} />

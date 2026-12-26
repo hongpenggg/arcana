@@ -11,3 +11,28 @@
     transform: perspective(60rem) rotateY(0);
   }
 }
+
+/* The card is the page: large on the left, its meaning beside it; stacked on a phone. */
+.daily-card {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+}
+.daily-card > :last-child {
+  justify-self: stretch;
+}
+.daily-art {
+  width: min(100%, 19rem);
+  border-radius: 1rem;
+  box-shadow: 0 0 70px -14px rgb(185 140 255 / 0.55);
+}
+@media (min-width: 56rem) {
+  .daily-card {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .daily-art {
+    width: 24rem;
+  }
+}

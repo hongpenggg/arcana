@@ -3,7 +3,8 @@ import { createSeed, rngFromSeed } from '../../core/random.js';
 import type { IChingResult, LineValue } from '../../core/types.js';
 import { castCoinLine, castLines, change, splitRange, SPLIT_WINDOW, STALKS_USED, toResult } from './cast.js';
 import { hexagram, hexagrams } from './data.js';
-import { engine } from './engine.js';
+import { engine } from './context.js';
+import { engine as browserEngine } from './engine.js';
 import { readCast, zhuXiEmphasis } from './reading.js';
 import { changingPositions, isChanging, patternOf, relatingPatternOf } from './relations.js';
 
@@ -236,6 +237,14 @@ describe('engine', () => {
     expect(c).toContain('不遠復');
     expect(c).toContain('Zhu Xi');
     expect(c).not.toContain('迷復');
+  });
+
+  it('leaves the source text to the server engine', () => {
+    const c = browserEngine.buildContext(coins([9, 8, 8, 8, 8, 8]));
+    expect(c).toContain(hexagram(2).english);
+    expect(c).toContain('Zhu Xi');
+    expect(c).not.toContain('原文');
+    expect(c).not.toContain('不遠復');
   });
 
   it('keeps the context under 6 KB for every hexagram, however many lines move', () => {

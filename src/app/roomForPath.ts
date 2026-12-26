@@ -7,6 +7,6 @@ export function roomForPath(pathname: string): RoomId {
   if ((first === 'oracles' || first === 'encyclopedia') && isSystemId(second)) return second;
   if (first === 'spreads') return 'tarot';
   if (first === 'atlas') return 'atlas';
-  if (first === 'learn' && (second === 'history' || second === 'tarocchi')) return 'games';
+  if (first === 'learn') return second === 'history' || second === 'tarocchi' ? 'games' : 'atlas';
   return 'sanctuary';
 }

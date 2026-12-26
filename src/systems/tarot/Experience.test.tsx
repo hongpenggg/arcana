@@ -1,9 +1,16 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import Encyclopedia from './Encyclopedia.js';
 import Experience from './Experience.js';
+
+// Marseille is offered only once it has pictures; give it one so that switching decks stays covered.
+vi.mock('../../core/artwork.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../core/artwork.js')>();
+  const artwork = { ...real.artwork, marseille: [{ ...real.artwork.rws[0]!, deck: 'marseille' as const }] };
+  return { ...real, artwork };
+});
 
 const open = (path: string) =>
   render(
@@ -47,6 +54,17 @@ describe('a tarot reading', () => {
     expect(screen.getByRole('button', { name: 'Face-down card 41 of 78' })).toHaveFocus();
     await user.keyboard('{Enter}');
     expect(screen.getByText('0 of 1 turned over')).toBeInTheDocument();
+    // That was the last card: the fan has gone and focus is on the spread.
+    expect(within(screen.getByRole('region', { name: 'Your spread' })).getByRole('heading', { level: 2 })).toHaveFocus();
+  });
+
+  it('keeps keyboard focus in the fan after a card is taken', async () => {
+    const user = userEvent.setup();
+    open('/oracles/tarot');
+    await user.click(screen.getByRole('button', { name: 'Shuffle the pack' }));
+    screen.getByRole('button', { name: 'Face-down card 40 of 78' }).focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Face-down card 41 of 78' })).toHaveFocus();
   });
 
   it('honours ?spread= and guides a first reading with ?tutorial=1', async () => {

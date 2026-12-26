@@ -3,7 +3,8 @@ import type { Spread, TarotDeckId } from '../../core/types.js';
 import { Button } from '../../ui/Button.js';
 import { QuestionField } from '../../ui/QuestionField.js';
 import { SegmentedControl } from '../../ui/SegmentedControl.js';
-import { decks, deckIds } from './decks/index.js';
+import { offeredDeckIds } from './art.js';
+import { decks } from './decks/index.js';
 import { CARD_RATIO, layoutSpread } from './layout.js';
 
 const SUGGESTIONS = ['What should I consider before deciding?', 'What am I overlooking?', 'What should I focus on this month?'];
@@ -84,12 +85,14 @@ export function SetupForm({
           </Link>
         </p>
       </fieldset>
-      <SegmentedControl
-        label="Deck"
-        options={deckIds.map((id) => ({ value: id, label: decks[id].name }))}
-        value={setup.deckId}
-        onChange={(deckId) => onChange({ deckId })}
-      />
+      {offeredDeckIds().length > 1 && (
+        <SegmentedControl
+          label="Deck"
+          options={offeredDeckIds().map((id) => ({ value: id, label: decks[id].name }))}
+          value={setup.deckId}
+          onChange={(deckId) => onChange({ deckId })}
+        />
+      )}
       <div>
         <label className="flex min-h-touch items-center gap-3 font-bold">
           <input type="checkbox" className="h-6 w-6" checked={setup.reversals} onChange={(e) => onChange({ reversals: e.target.checked })} />

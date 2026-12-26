@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { definitions } from '../../core/definitions.js';
 import type { GrimoireEntry, SystemId } from '../../core/types.js';
 import { listEntries, type EntryFilter } from '../../storage/entries.js';
@@ -41,7 +41,14 @@ export default function GrimoirePage() {
   const id = useId();
   const [all, setAll] = useState<GrimoireEntry[]>();
   const [error, setError] = useState<string>();
-  const [filters, setFilters] = useState<Filters>(NONE);
+  const [params, setParams] = useSearchParams();
+  const asked = params.get('kind');
+  const [filters, setFilters] = useState<Filters>(() => ({
+    ...NONE,
+    kind: asked === 'crossroads' || asked === 'daily' ? asked : '',
+  }));
+  // Phones only: the filters fold away so that entries are on the first screen.
+  const [open, setOpen] = useState(false);
   const [shown, setShown] = useState<GrimoireEntry[]>([]);
   const summaries = useSummaries(all);
 
@@ -83,6 +90,11 @@ export default function GrimoirePage() {
 
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => setFilters((f) => ({ ...f, [key]: value }));
   const filtered = Object.values(filters).some(Boolean);
+  const narrowing = Object.entries(filters).filter(([key, value]) => key !== 'query' && value).length;
+  const clear = () => {
+    setFilters(NONE);
+    if (asked) setParams({}, { replace: true });
+  };
 
   const months: [string, GrimoireEntry[]][] = [];
   for (const e of shown) {
@@ -137,7 +149,19 @@ export default function GrimoirePage() {
               value={filters.query}
               onChange={(e) => set('query', e.target.value)}
             />
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <Button
+              variant="quiet"
+              className="mt-3 sm:hidden"
+              aria-expanded={open}
+              aria-controls={`${id}-filters`}
+              onClick={() => setOpen(!open)}
+            >
+              {narrowing > 0 ? `Filter (${narrowing} on)` : 'Filter'}
+            </Button>
+            <div
+              id={`${id}-filters`}
+              className={`mt-3 grid-cols-2 gap-3 sm:grid sm:grid-cols-3 lg:grid-cols-5 ${open ? 'grid' : 'hidden'}`}
+            >
               <label className="text-sm font-bold">
                 Oracle
                 <select className="field mt-1" value={filters.systemId} onChange={(e) => set('systemId', e.target.value as Filters['systemId'])}>
@@ -181,7 +205,7 @@ export default function GrimoirePage() {
               {filtered ? `${shown.length} of ${all.length} entries` : `${all.length} ${all.length === 1 ? 'entry' : 'entries'}`}
             </p>
             {filtered && (
-              <Button variant="quiet" onClick={() => setFilters(NONE)}>
+              <Button variant="quiet" onClick={clear}>
                 Clear filters
               </Button>
             )}

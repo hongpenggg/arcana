@@ -14,8 +14,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /mobile\.spec/ },
+    // The flows are the same at both widths; the phone project covers layout.
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /(routes|smoke|mobile)\.spec/ },
   ],
   webServer: {
     command: `npm run preview -- --port ${port} --strictPort`,

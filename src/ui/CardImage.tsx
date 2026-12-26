@@ -7,9 +7,12 @@ export interface CardImageProps {
   fallbackLabel: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  /** Intrinsic size, so space is held before the picture arrives. CSS still sets the drawn size. */
+  width?: number;
+  height?: number;
 }
 
-export function CardImage({ src, alt, fallbackLabel, className = '', loading = 'lazy' }: CardImageProps) {
+export function CardImage({ src, alt, fallbackLabel, className = '', loading = 'lazy', width = 420, height = 720 }: CardImageProps) {
   const [failed, setFailed] = useState<string | null>(null);
   if (failed === src) {
     return (
@@ -24,5 +27,5 @@ export function CardImage({ src, alt, fallbackLabel, className = '', loading = '
       </div>
     );
   }
-  return <img src={src} alt={alt} loading={loading} decoding="async" className={className} onError={() => setFailed(src)} />;
+  return <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" className={className} onError={() => setFailed(src)} />;
 }

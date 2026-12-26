@@ -19,6 +19,9 @@ function TarotCard() {
       <img
         src="/cards/rws/major-18.webp"
         alt="The Moon, from the Rider-Waite-Smith tarot"
+        width={420}
+        height={726}
+        decoding="async"
         className="mx-auto h-full w-auto rounded-md object-contain"
         onError={() => setFailed(true)}
       />

@@ -5,7 +5,14 @@ import { CardBack } from './CardFace.js';
 const PACK = 78;
 
 /** The pack fanned face down along an arc that follows the scroll. One tab stop; arrows move. */
-export function Fan({ picked, onPick }: { picked: ReadonlySet<number>; onPick: (index: number, from: DOMRect) => void }) {
+export function Fan({
+  picked,
+  onPick,
+}: {
+  picked: ReadonlySet<number>;
+  /** `byKeyboard` is set when the card was taken without a pointer. */
+  onPick: (index: number, from: DOMRect, byKeyboard: boolean) => void;
+}) {
   const scroller = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [focus, setFocus] = useState(Math.floor(PACK / 2));
@@ -37,6 +44,14 @@ export function Fan({ picked, onPick }: { picked: ReadonlySet<number>; onPick: (
   };
   // The tab stop moves off a card once it has been taken.
   const tabStop = picked.has(focus) ? (free(focus, 1) ?? free(focus, -1) ?? focus) : focus;
+
+  // A taken card is disabled, which would drop keyboard focus on the page. Pass it to the next card instead.
+  const moveOn = useRef(false);
+  useEffect(() => {
+    if (!moveOn.current) return;
+    moveOn.current = false;
+    buttons.current[tabStop]?.focus();
+  }, [picked.size, tabStop]);
 
   const onKeyDown = (event: KeyboardEvent) => {
     const moves: Record<string, () => number | undefined> = {
@@ -76,7 +91,11 @@ export function Fan({ picked, onPick }: { picked: ReadonlySet<number>; onPick: (
               aria-label={`Face-down card ${i + 1} of ${PACK}`}
               onKeyDown={onKeyDown}
               onFocus={() => setFocus(i)}
-              onClick={(e) => onPick(i, e.currentTarget.getBoundingClientRect())}
+              onClick={(e) => {
+                // A click made with Enter or Space reports no pointer presses.
+                moveOn.current = e.detail === 0;
+                onPick(i, e.currentTarget.getBoundingClientRect(), moveOn.current);
+              }}
             >
               <CardBack />
             </button>

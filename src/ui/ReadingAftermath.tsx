@@ -16,6 +16,8 @@ export interface ReadingAftermathProps {
   question: string;
   method: string;
   dailyDate?: string;
+  /** Text the person has already written, saved as the entry's notes. */
+  notes?: string;
 }
 
 const STYLE_OPTIONS: { value: InterpretationStyle; label: string; note: string }[] = [
@@ -87,7 +89,7 @@ const REFLECTION_PROMPTS = [
   ['action', 'What will you do, if anything?'],
 ] as const;
 
-function Aftermath({ result, seed, question, method, dailyDate }: ReadingAftermathProps) {
+function Aftermath({ result, seed, question, method, dailyDate, notes }: ReadingAftermathProps) {
   const id = useId();
   const [style, setStyle] = useState<InterpretationStyle>(() => getPreferences().style);
   const [interpretation, setInterpretation] = useState<{ text: string; style: InterpretationStyle }>();
@@ -241,6 +243,7 @@ function Aftermath({ result, seed, question, method, dailyDate }: ReadingAfterma
         conversation: keepConversation && history.length > 0 ? history : undefined,
         dailyDate,
         reflection,
+        notes: notes?.trim() || undefined,
       });
       setEntryId(entry.id);
       setReflectionSaved(Object.values(reflection).some(Boolean));

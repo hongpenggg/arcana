@@ -40,7 +40,7 @@ export const sources: SourceRecord[] = [
     licence: 'Public domain',
     supports: 'The English translation of the judgments, line texts and Great Images.',
     basis: 'opened',
-    notes: 'Judgments and lines from the text; Great Images from Appendix II. Taken from Wikisource page by page: proofread pages where they exist (mostly the first 32 hexagrams’ judgments and lines) and otherwise the unproofread text layer of the scan, with page-layout faults and visible scanning errors corrected by script, so small errors may remain from hexagram 33 onwards and in the Images. Legge’s parentheses mark words he supplied.',
+    notes: 'Judgments and lines from the text; Great Images from Appendix II. Taken from Wikisource page by page: proofread pages where they exist (mostly judgments and lines of the first 32 hexagrams), otherwise the unproofread text layer of the scan. All 514 passages were then read through once for scanning damage, with doubtful places checked against the edition’s contents list, neighbouring pages and Wikisource’s proofread pages where possible. The page images were not consulted, so some corrections rest on the sense of the sentence and small errors may remain. Quotation marks and dash spacing are made uniform; other changes are listed in the app’s source code. Legge’s parentheses mark words he supplied.',
   },
   {
     id: 'iching-xici',

@@ -13,7 +13,7 @@ export type NewEntry =
 
 export type EntryPatch = Partial<
   Pick<ReadingSession, 'notes' | 'tags' | 'reflection' | 'interpretation' | 'style' | 'conversation'> &
-    Pick<CrossroadsSession, 'synthesis'>
+    Pick<CrossroadsSession, 'synthesis' | 'readings'>
 >;
 
 export interface EntryFilter {

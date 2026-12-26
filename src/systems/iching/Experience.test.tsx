@@ -26,7 +26,7 @@ describe('the I Ching room', () => {
       expect(screen.queryByRole('heading', { name: 'Judgment' })).not.toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: 'Toss the coins' }));
     }
-    expect(screen.getAllByRole('heading', { name: 'Judgment' }).length).toBeGreaterThan(0);
+    expect((await screen.findAllByRole('heading', { name: 'Judgment' })).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: 'Changing lines' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Save to Grimoire' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Start again' }));
@@ -49,7 +49,7 @@ describe('the I Ching room', () => {
     await user.click(screen.getByRole('button', { name: 'Cast this line' }));
     expect(screen.getByRole('heading', { name: 'Third line of six' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Cast the rest' }));
-    expect(screen.getByRole('heading', { name: 'Changing lines' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Changing lines' })).toBeInTheDocument();
   });
 
   it('renders a saved cast on its own, with the Chinese switchable', async () => {

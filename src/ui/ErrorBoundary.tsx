@@ -5,6 +5,8 @@ interface Props {
   children: ReactNode;
   /** Changing this clears the error, for example on navigation. */
   resetKey?: string;
+  /** Shown instead of the whole-page message. */
+  fallback?: ReactNode;
 }
 
 export class ErrorBoundary extends Component<Props, { error: Error | null }> {
@@ -24,6 +26,7 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
 
   render() {
     if (!this.state.error) return this.props.children;
+    if (this.props.fallback !== undefined) return this.props.fallback;
     return (
       <div role="alert" className="panel m-4 max-w-reading p-5">
         <h1 tabIndex={-1} className="text-2xl">

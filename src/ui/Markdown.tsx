@@ -1,24 +1,17 @@
-import ReactMarkdown from 'react-markdown';
+/** The Markdown renderer is fetched only when there is model text to show. */
+import { lazy, Suspense } from 'react';
+import { ErrorBoundary } from './ErrorBoundary.js';
 
-/** Renders model text. Raw HTML is ignored and images are dropped. */
+const MarkdownView = lazy(() => import('./MarkdownView.js'));
+
 export function Markdown({ children }: { children: string }) {
+  // Until it arrives, or if it cannot be fetched, the text is shown as written.
+  const plain = <p className="whitespace-pre-wrap">{children}</p>;
   return (
-    <div className="prose-room">
-      <ReactMarkdown
-        disallowedElements={['img']}
-        components={{
-          // Model headings must not compete with the page's own h1 and h2.
-          h1: 'h3',
-          h2: 'h3',
-          a: ({ href, children: label }) => (
-            <a href={href} className="text-link" rel="noreferrer noopener" target="_blank">
-              {label}
-            </a>
-          ),
-        }}
-      >
-        {children}
-      </ReactMarkdown>
-    </div>
+    <ErrorBoundary fallback={plain}>
+      <Suspense fallback={plain}>
+        <MarkdownView>{children}</MarkdownView>
+      </Suspense>
+    </ErrorBoundary>
   );
 }

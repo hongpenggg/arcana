@@ -23,8 +23,8 @@ export function SystemPicker({ chosen, onChange }: { chosen: SystemId[]; onChang
               key={d.id}
               data-room={d.id}
               className={`room relative flex min-h-[7.5rem] cursor-pointer flex-col justify-between rounded-t-[2.5rem] rounded-b-md border-2 p-3 text-center focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[color:var(--on-ground)] ${
-                place >= 0 ? 'border-[color:var(--on-ground)]' : 'border-transparent'
-              } ${full ? 'cursor-not-allowed opacity-50' : ''}`}
+                place >= 0 ? 'border-gold shadow-[0_0_0_3px_#e3c27a]' : full ? 'border-dashed border-[color:var(--on-ground-muted)]' : 'border-transparent'
+              } ${full ? 'cursor-not-allowed' : ''}`}
             >
               <input
                 type="checkbox"
@@ -36,7 +36,13 @@ export function SystemPicker({ chosen, onChange }: { chosen: SystemId[]; onChang
               />
               <span className="pt-3 font-display text-lg leading-tight">{d.name}</span>
               <span className="text-[0.8125rem] leading-snug text-on-ground-muted">
-                {place >= 0 ? <strong className="text-on-ground">Chosen, cast {['first', 'second', 'third'][place]}</strong> : d.readingType}
+                {place >= 0 ? (
+                  <strong className="text-on-ground">Chosen, cast {['first', 'second', 'third'][place]}</strong>
+                ) : full ? (
+                  'Three are chosen. Untick one to pick this.'
+                ) : (
+                  d.readingType
+                )}
               </span>
             </label>
           );

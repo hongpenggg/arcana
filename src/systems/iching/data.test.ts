@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { hexagram, hexagramByLines, hexagrams, trigrams } from './data.js';
+import { corrections, tidy } from './corrections.js';
 import { complementPattern, inversePattern, nuclearPattern } from './relations.js';
 import { sources } from './sources.js';
+import { enText } from './text.en.js';
 import { hexagramText } from './text.js';
 
 const HAN = /\p{Script=Han}/u;
@@ -115,5 +117,68 @@ describe('sources', () => {
       expect(s.basis).toBeTruthy();
       if (s.basis !== 'opened') expect(s.url).toBeUndefined();
     }
+  });
+});
+
+describe('the Legge text after correction', () => {
+  const passages = hexagrams.flatMap((h) => {
+    const t = hexagramText(h.number);
+    return [t.judgment, t.image, ...t.lines, ...(t.extra ? [t.extra] : [])].map((p, i) => [`${h.number}:${i}`, p.en!] as const);
+  });
+  const words = (s: string) => s.match(/[\p{L}’-]+/gu) ?? [];
+
+  it('covers all 514 passages', () => {
+    expect(passages).toHaveLength(514);
+  });
+
+  it('applies each listed correction to exactly one place', () => {
+    for (const c of corrections) {
+      const t = enText[c.hexagram - 1]!;
+      const raw = c.part === 'judgment' ? t.judgment : c.part === 'image' ? t.image : t.lines[c.part - 1]!;
+      expect(tidy(raw).split(c.find), `${c.hexagram} ${c.part} ${c.find}`).toHaveLength(2);
+    }
+  });
+
+  it('has no digits, stray spacing, straight quotes or lone letters', () => {
+    for (const [at, en] of passages) {
+      expect(en, at).not.toMatch(/\d|\s{2}|\s[,.;:!?)]|\(\s|["']|[*_^~|\\/[\]{}<>]|\ufffd/);
+      // "a", "I" and "O" are words; "Î" is Legge's name for hexagram 27.
+      expect(words(en).filter((w) => w.length === 1 && /\p{L}/u.test(w) && !['a', 'A', 'I', 'O', 'Î'].includes(w)), at).toEqual([]);
+    }
+  });
+
+  it('balances brackets and quotation marks, and ends every passage', () => {
+    const count = (s: string, re: RegExp) => s.match(re)?.length ?? 0;
+    for (const [at, en] of passages) {
+      expect(count(en, /\(/g), at).toBe(count(en, /\)/g));
+      // A closing mark followed by a letter is an apostrophe.
+      expect(count(en, /‘/g), at).toBe(count(en, /(?<!s)’(?!\p{L})|(?<=[.,!?]s)’/gu));
+      expect(en, at).toMatch(/[.!?][’)]*$/);
+      expect(en, at).not.toMatch(/,’ [A-Z]|[a-z]\. [a-z]|\)\)? of\)/);
+    }
+  });
+
+  it('has no word split in two', () => {
+    const seen = new Map<string, number>();
+    for (const [, en] of passages) for (const w of words(en)) seen.set(w.toLowerCase(), (seen.get(w.toLowerCase()) ?? 0) + 1);
+    // Ordinary pairs whose joined form is also a word.
+    const real = new Set(['a way', 'a round', 'a part', 'a long', 'a head', 'in to', 'on to', 'for ever', 'no thing', 'be come', 'any thing']);
+    const split: string[] = [];
+    for (const [at, en] of passages) {
+      for (const m of en.toLowerCase().matchAll(/(?<![\p{L}’-])([\p{L}]+) (?=([\p{L}]+))/gu)) {
+        const [a, b] = [m[1]!, m[2]!];
+        const fragment = (seen.get(a) ?? 0) < 2 || (seen.get(b) ?? 0) < 2;
+        if (fragment && seen.has(a + b) && !real.has(`${a} ${b}`)) split.push(`${at} ${a} ${b}`);
+      }
+    }
+    expect(split).toEqual([]);
+  });
+
+  it('keeps the readings that were repaired', () => {
+    expect(hexagramText(6).lines[2]!.en).toContain('perchance');
+    expect(hexagramText(13).lines[5]!.en).toContain('representative');
+    expect(hexagramText(16).judgment.en).toMatch(/^Yü indicates/);
+    expect(hexagramText(16).image.en).toMatch(/their highest ancestor and their father\.$/);
+    expect(hexagramText(47).lines[5]!.en).toContain('repent it.’ If');
   });
 });

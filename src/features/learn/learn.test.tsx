@@ -6,6 +6,7 @@ import { rngFromSeed } from '../../core/random.js';
 import { getSource } from '../../core/sources.js';
 import { FIGURES } from '../../systems/geomancy/data.js';
 import { getCard } from '../../systems/tarot/data.js';
+import { symbols } from '../atlas/data/index.js';
 import { closeArcanaDB, DB_NAME } from '../../storage/db.js';
 import { recordAnswer, resetProgress, topicProgress } from './achievements.js';
 import { HISTORY_QUESTIONS } from './history-questions.js';
@@ -38,7 +39,7 @@ describe('quiz generation', () => {
       expect(new Set(q.choices).size).toBe(q.choices.length);
       expect(q.choices[q.answer]).toBeTruthy();
       expect(q.explanation.length).toBeGreaterThan(20);
-      expect(q.link?.to).toMatch(/^\/(encyclopedia|learn)\//);
+      expect(q.link?.to).toMatch(/^\/(encyclopedia|learn|atlas)\//);
     }
   });
 
@@ -66,6 +67,21 @@ describe('quiz generation', () => {
       expect(visual.description.toLowerCase()).not.toContain(getCard(id)!.name.toLowerCase());
     }
     expect(maskName('The magician raises a wand', 'The Magician')).toBe('(this card) raises a wand');
+  });
+
+  it('asks about symbols from sourced history without naming the answer', () => {
+    const topic = TOPICS.find((t) => t.id === 'symbols')!;
+    expect(topic.items).toEqual(symbols.map((s) => s.slug));
+    for (const symbol of symbols) {
+      const q = topic.question(symbol.slug, rngFromSeed(seed));
+      const passage = q.prompt.slice(q.prompt.indexOf('“'));
+      for (const name of [symbol.name, ...symbol.altNames]) {
+        expect(passage, symbol.slug).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'));
+      }
+      expect(q.choices[q.answer]).toBe(symbol.name);
+      expect(q.sourceIds!.length).toBeGreaterThan(0);
+      for (const id of q.sourceIds!) expect(getSource(id), id).toBeDefined();
+    }
   });
 
   it('cites a registered source for every history question', () => {

@@ -25,15 +25,20 @@ const SUITS = ['cups', 'wands', 'swords', 'pentacles'];
 const LENORMAND = [
   'Rider', 'Clover', 'Ship', 'House', 'Tree', 'Clouds', 'Snake', 'Coffin', 'Bouquet', 'Scythe', 'Whip', 'Birds',
   'Child', 'Fox', 'Bear', 'Stars', 'Stork', 'Dog', 'Tower', 'Garden', 'Mountain', 'Crossroads', 'Mice', 'Heart',
-  'Ring', 'Book', 'Letter', 'Man', 'Woman', 'Lily', 'Sun', 'Moon', 'Key', 'Fish', 'Anchor', 'Cross',
+  'Ring', 'Book', 'Letter', 'Man', 'Woman', 'Lilies', 'Sun', 'Moon', 'Key', 'Fish', 'Anchor', 'Cross',
 ];
 const FIGURES = [
   'Via', 'Populus', 'Conjunctio', 'Carcer', 'Fortuna Major', 'Fortuna Minor', 'Acquisitio', 'Amissio', 'Laetitia',
   'Tristitia', 'Puella', 'Puer', 'Albus', 'Rubeus', 'Caput Draconis', 'Cauda Draconis',
 ];
-const RUNES = [
-  'Fehu', 'Uruz', 'Thurisaz', 'Ansuz', 'Raidho', 'Kenaz', 'Gebo', 'Wunjo', 'Hagalaz', 'Nauthiz', 'Isa', 'Jera',
-  'Eihwaz', 'Perthro', 'Algiz', 'Sowilo', 'Tiwaz', 'Berkano', 'Ehwaz', 'Mannaz', 'Laguz', 'Ingwaz', 'Dagaz', 'Othala',
+/** [id used in the address, familiar modern name, reconstructed form]. */
+const RUNES: [string, string, string][] = [
+  ['fehu', 'Fehu', 'fehu'], ['uruz', 'Uruz', 'ūruz'], ['thurisaz', 'Thurisaz', 'þurisaz'], ['ansuz', 'Ansuz', 'ansuz'],
+  ['raido', 'Raidho', 'raidō'], ['kaunan', 'Kenaz', 'kaunan'], ['gebo', 'Gebo', 'gebō'], ['wunjo', 'Wunjo', 'wunjō'],
+  ['hagalaz', 'Hagalaz', 'haglaz'], ['naudiz', 'Nauthiz', 'naudiz'], ['isaz', 'Isa', 'īsaz'], ['jera', 'Jera', 'jēra'],
+  ['eihwaz', 'Eihwaz', 'eihwaz'], ['perthro', 'Perthro', 'perþō'], ['algiz', 'Algiz', 'algiz'], ['sowilo', 'Sowilo', 'sōwilō'],
+  ['tiwaz', 'Tiwaz', 'tīwaz'], ['berkanan', 'Berkano', 'berkanan'], ['ehwaz', 'Ehwaz', 'ehwaz'], ['mannaz', 'Mannaz', 'mannaz'],
+  ['laguz', 'Laguz', 'laguz'], ['ingwaz', 'Ingwaz', 'ingwaz'], ['dagaz', 'Dagaz', 'dagaz'], ['othala', 'Othala', 'ōþala'],
 ];
 
 const slug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
@@ -49,7 +54,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   ...LENORMAND.map((name, i) => item(`/encyclopedia/lenormand/${i + 1}`, name, 'Lenormand card', [String(i + 1)])),
   ...Array.from({ length: 64 }, (_, i) => item(`/encyclopedia/iching/${i + 1}`, `Hexagram ${i + 1}`, 'I Ching')),
   ...FIGURES.map((name) => item(`/encyclopedia/geomancy/${slug(name)}`, name, 'Geomantic figure')),
-  ...RUNES.map((name) => item(`/encyclopedia/runes/${slug(name)}`, name, 'Rune')),
+  ...RUNES.map(([id, name, proto]) => item(`/encyclopedia/runes/${id}`, name, 'Rune', [proto])),
 ];
 
 export function search(query: string, limit = 12): SearchItem[] {

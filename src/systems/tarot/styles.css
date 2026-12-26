@@ -50,7 +50,7 @@
 
 [data-room='tarot'] .tarot-grid { display: grid; gap: 1.25rem 0.75rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
 [data-room='tarot'] .tarot-tile { display: block; border-radius: 6px; }
-[data-room='tarot'] .tarot-tile-art { display: block; margin-bottom: 0.5rem; }
+[data-room='tarot'] .tarot-tile-art { display: block; margin-bottom: 0.5rem; aspect-ratio: 100 / 173; }
 [data-room='tarot'] .tarot-detail { display: grid; gap: 1.5rem; }
 [data-room='tarot'] .tarot-detail-art { width: min(100%, 20rem); margin-inline: auto; }
 @media (min-width: 56rem) {

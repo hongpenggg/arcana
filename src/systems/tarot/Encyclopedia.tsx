@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import type { TarotDeckId } from '../../core/types.js';
 import { ClassificationNote } from '../../ui/ClassificationNote.js';
 import { RoomShell } from '../../ui/RoomShell.js';
 import { SegmentedControl } from '../../ui/SegmentedControl.js';
 import { SourceList } from '../../ui/SourceList.js';
-import { cardArt, creditLine } from './art.js';
+import { cardArt, creditLine, offeredDeckIds } from './art.js';
 import { CardFace } from './CardFace.js';
 import { allCardIds, cards, getCard, SUITS } from './data.js';
 import { OTHER_DECKS } from './decksInfo.js';
@@ -27,12 +27,39 @@ function useDeck(): [TarotDeckId, (id: TarotDeckId) => void] {
     next.set('deck', id);
     setParams(next, { replace: true });
   };
-  return [isDeckId(asked) ? asked : 'rws', set];
+  return [isDeckId(asked) && offeredDeckIds().includes(asked) ? asked : 'rws', set];
 }
 
 function DeckSwitch({ deckId, onChange }: { deckId: TarotDeckId; onChange: (id: TarotDeckId) => void }) {
+  const offered = offeredDeckIds();
+  if (offered.length < 2) return null;
   return (
-    <SegmentedControl label="Deck" options={deckIds.map((id) => ({ value: id, label: decks[id].name }))} value={deckId} onChange={onChange} />
+    <SegmentedControl label="Deck" options={offered.map((id) => ({ value: id, label: decks[id].name }))} value={deckId} onChange={onChange} />
+  );
+}
+
+/**
+ * A tile's picture, mounted once it is nearly on screen. The browser's own lazy loading starts far enough ahead to
+ * fetch dozens of cards at once. The box keeps its size meanwhile.
+ */
+function WhenNear({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
+  useEffect(() => {
+    if (near || !box.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, [near]);
+  return (
+    <span ref={box} className="tarot-tile-art" aria-hidden="true">
+      {near && children}
+    </span>
   );
 }
 
@@ -107,9 +134,9 @@ function Index() {
               return (
                 <li key={card.id}>
                   <Link to={entryPath(deckId, card.id)} className="tarot-tile">
-                    <span className="tarot-tile-art" aria-hidden="true">
+                    <WhenNear>
                       <CardFace deckId={deckId} cardId={card.id} />
-                    </span>
+                    </WhenNear>
                     <span className="block font-bold">{shown.title}</span>
                     <span className="block text-xs text-on-ground-muted">{shown.keywords[theme].join(', ')}</span>
                   </Link>
@@ -147,7 +174,10 @@ function Index() {
           </h2>
           {deckIds.map((id) => (
             <article key={id} className="panel max-w-reading p-4">
-              <h3 className="text-lg">{decks[id].name}</h3>
+              <h3 className="text-lg">
+                {decks[id].name}
+                {offeredDeckIds().includes(id) ? '' : ', not offered for readings'}
+              </h3>
               <p className="mt-2">{decks[id].history}</p>
               <p className="mt-2">{decks[id].structure}</p>
               <p className="mt-2 text-muted">{decks[id].convention}</p>

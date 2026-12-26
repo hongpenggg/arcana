@@ -4,9 +4,9 @@ import { loadEngineFor } from '../../registry.js';
 import { Loading } from '../../ui/Loading.js';
 import { ReadingAftermath } from '../../ui/ReadingAftermath.js';
 import { RoomShell } from '../../ui/RoomShell.js';
-import { ResultBlock } from '../grimoire/ResultBlock.js';
 import { Calendar, type DayMark } from './Calendar.js';
 import './daily.css';
+import { DailyCard } from './DailyCard.js';
 import { drawFor, findDraw, type DailyDraw } from './draw.js';
 import { useToday } from './useToday.js';
 
@@ -71,9 +71,9 @@ function Today({ date, onDrawn }: { date: string; onDrawn: () => void }) {
           type="button"
           onClick={() => void turn()}
           disabled={busy}
-          className="w-56 max-w-full rounded-lg shadow-[0_0_60px_-12px_rgb(185_140_255/0.55)] sm:w-64"
+          className="w-64 max-w-full rounded-lg sm:w-80"
         >
-          <span className="block aspect-[3/5]">
+          <span className="block aspect-[3/5] rounded-lg shadow-[0_0_70px_-14px_rgb(185_140_255/0.55)]">
             <CardBack />
           </span>
           <span className="mt-4 flex min-h-touch items-center justify-center rounded-md border border-on-ground/60 bg-accent px-5 py-2 font-bold text-accent-ink">
@@ -90,10 +90,8 @@ function Today({ date, onDrawn }: { date: string; onDrawn: () => void }) {
   }
 
   return (
-    <div className="max-w-3xl">
-      <div className={turned ? 'daily-turn' : undefined}>
-        <ResultBlock result={draw.result} />
-      </div>
+    <div>
+      <DailyCard result={draw.result} turning={turned} />
       {draw.unsaved ? (
         <p role="alert" className="panel mt-4 max-w-reading p-4">
           Today's card could not be saved, so it may differ if you reload. {draw.unsaved}

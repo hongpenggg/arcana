@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { buttonClass } from '../../ui/Button.js';
 import { RoomShell } from '../../ui/RoomShell.js';
 import { SourceList } from '../../ui/SourceList.js';
-import { artFor } from './art.js';
+import { artFor, PICTURE_CREDIT } from './art.js';
 import { CardFace } from './PlayingCard.js';
 import { CHAPTERS } from './history.js';
 import { buildDeck, cardName, type Card } from './scarto/cards.js';
@@ -35,13 +35,17 @@ export default function HistoryPage() {
                     {chapter.cards.ids.map((id) => {
                       const card = DECK.get(id) as Card;
                       return (
-                        <li key={id} role="img" aria-label={cardName(card)} className="pictured">
-                          <CardFace card={card} />
+                        <li key={id}>
+                          <span role="img" aria-label={cardName(card)} className="pictured block">
+                            <CardFace card={card} />
+                          </span>
                         </li>
                       );
                     })}
                   </ul>
-                  <figcaption>{chapter.cards.caption}</figcaption>
+                  <figcaption>
+                    {chapter.cards.caption} {PICTURE_CREDIT}
+                  </figcaption>
                 </figure>
               )}
               <details>
