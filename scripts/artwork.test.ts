@@ -1,9 +1,11 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { artFor, artwork, deckProvenance, type ArtDeckId } from '../src/core/artwork.js';
 
-const onDisk = (url: string) => fileURLToPath(new URL(`../public${url}`, import.meta.url));
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const onDisk = (url: string) => join(root, 'public', url);
 const suits = ['cups', 'wands', 'swords', 'pentacles'];
 const tarotIds = [
   ...Array.from({ length: 22 }, (_, i) => `major-${i}`),
@@ -33,6 +35,17 @@ describe('artwork records', () => {
         }
         expect(a.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
         expect(a.licence).toBeTruthy();
+      }
+    }
+  });
+
+  it('ships only complete WebP files for every path in the records', () => {
+    for (const a of Object.values(artwork).flat()) {
+      for (const url of [a.file, a.file2x]) {
+        const bytes = readFileSync(onDisk(url));
+        expect(bytes.toString('latin1', 0, 4), url).toBe('RIFF');
+        expect(bytes.toString('latin1', 8, 12), url).toBe('WEBP');
+        expect(bytes.readUInt32LE(4) + 8, url).toBe(bytes.length);
       }
     }
   });
