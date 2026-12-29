@@ -25,22 +25,35 @@ export function CardFace({
   reversed = false,
   eager = false,
   large = false,
+  grid = false,
 }: {
   deckId: TarotDeckId;
   cardId: string;
   reversed?: boolean;
   eager?: boolean;
   large?: boolean;
+  /** A tile among many: the browser may take the smallest file. */
+  grid?: boolean;
 }) {
   const title = decks[deckId].card(cardId)?.title ?? cardId;
   const alt = `${title}${reversed ? ', reversed' : ''}, ${decks[deckId].shortName} card`;
   const art = cardArt(deckId, cardId);
   // Detail views ask for the larger file.
   const src = large ? art?.file2x : art?.file;
+  // Grid tiles are 154-184 CSS px wide; dense screens still get the 420px file.
+  const srcSet = grid && art ? `${art.fileSmall} ${art.widthSmall}w, ${art.file} ${art.width}w` : undefined;
   return (
     <span className={reversed ? 'tarot-face tarot-face-reversed' : 'tarot-face'}>
       {src ? (
-        <CardImage src={src} alt={alt} fallbackLabel={title} loading={eager ? 'eager' : 'lazy'} className="tarot-art" />
+        <CardImage
+          src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? '11.5rem' : undefined}
+          alt={alt}
+          fallbackLabel={title}
+          loading={eager ? 'eager' : 'lazy'}
+          className="tarot-art"
+        />
       ) : (
         <span role="img" aria-label={alt} className="tarot-blank">
           {title}

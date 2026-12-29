@@ -41,7 +41,7 @@ export interface SourceRecord {
    * 'summary': only a catalogue record, search result or another work citing it was seen.
    * 'background': cited from general knowledge as further reading. 'own': written for this app.
    */
-  basis?: 'opened' | 'summary' | 'background' | 'own';
+  basis: 'opened' | 'summary' | 'background' | 'own';
   /** Known disagreements or limits. */
   notes?: string;
 }

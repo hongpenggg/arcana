@@ -6,6 +6,7 @@ const SEARCHED = 'Checked through a web search summary; the page itself could no
 export const sources: SourceRecord[] = [
   {
     id: 'kaucim-guandi-wikisource',
+    basis: 'opened',
     title: '關聖帝君靈籤',
     author: 'Traditional; transcribed by Chinese Wikisource contributors',
     year: 'Qing printed edition',
@@ -18,6 +19,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-arcana-translation',
+    basis: 'own',
     title: 'English translation and explanation of the Guan Di lots',
     author: 'Arcana editorial',
     type: 'editorial',
@@ -26,6 +28,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-arcana-educational',
+    basis: 'own',
     title: 'Arcana educational lots',
     author: 'Arcana editorial',
     type: 'editorial',
@@ -34,6 +37,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-wikipedia',
+    basis: 'opened',
     title: 'Kau chim',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -45,6 +49,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-jiaobei-wikipedia',
+    basis: 'opened',
     title: 'Jiaobei',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -56,6 +61,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-roots-thian-hock-keng',
+    basis: 'summary',
     title: 'Thian Hock Keng',
     author: 'National Heritage Board, Singapore (Roots.gov.sg)',
     type: 'heritage',
@@ -66,6 +72,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-nlb-kwan-im',
+    basis: 'summary',
     title: 'Kwan Im Thong Hood Cho Temple',
     author: 'National Library Board, Singapore (Infopedia)',
     type: 'heritage',
@@ -76,6 +83,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-banck',
+    basis: 'background',
     title: 'Das chinesische Tempelorakel',
     author: 'Werner Banck',
     year: '1976–1985',
@@ -85,6 +93,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'kaucim-lang-ragvald',
+    basis: 'background',
     title: 'The Rise of a Refugee God: Hong Kong’s Wong Tai Sin',
     author: 'Graeme Lang and Lars Ragvald',
     year: '1993',

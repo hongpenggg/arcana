@@ -11,6 +11,8 @@ import { resolveSymbol } from './resolve.js';
 import './atlas.css';
 
 const entryPath = (systemId: SystemId, entryId: string) => `/encyclopedia/${systemId}/${entryId}`;
+const EDITORIAL =
+  'The opening description, the places and dates, the notes on what a tradition lacks, the disputes and the links to cards are Arcana’s editorial summary. Card and rune readings are modern. Background facts were checked against the pages listed here; most are encyclopedia articles, a starting point and not specialist scholarship.';
 const linkClass = 'text-link inline-flex min-h-touch items-center';
 
 function TryOracles({ ids }: { ids: SystemId[] }) {
@@ -116,6 +118,7 @@ function Entry({ symbol }: { symbol: AtlasSymbol }) {
 
       <section aria-labelledby="sources" className="mt-10">
         <h2 id="sources" className="mb-3 text-2xl">Sources</h2>
+        <p className="mb-4 max-w-reading">{EDITORIAL}</p>
         <SourceList ids={sourceIds} />
       </section>
       <p className="mt-8"><Link to="/atlas" className={`${linkClass} font-bold`}>All plates</Link></p>

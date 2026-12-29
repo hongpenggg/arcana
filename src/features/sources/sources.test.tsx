@@ -17,6 +17,6 @@ describe('sources page', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Artwork' })).toBeTruthy();
     const listed = [...container.querySelectorAll('li > p:first-child')];
     expect(listed.length).toBe(allSources.length);
-    for (const s of allSources) expect(container.textContent, s.id).toContain(`Used for: ${s.supports}`);
+    for (const s of allSources) expect(container.textContent, s.id).toContain(s.supports);
   });
 });

@@ -3,6 +3,7 @@ import type { SourceRecord } from '../../core/types.js';
 export const sources: SourceRecord[] = [
   {
     id: 'geo-agrippa',
+    basis: 'opened',
     title: 'Of Geomancy, printed in Henry Cornelius Agrippa’s Fourth Book of Occult Philosophy',
     author: 'Henry Cornelius Agrippa, translated by Robert Turner',
     year: '1655',
@@ -15,6 +16,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-ibn-khaldun',
+    basis: 'background',
     title: 'The Muqaddimah',
     author: 'Ibn Khaldun, translated by Franz Rosenthal',
     year: 'written 1377; translation 1958',
@@ -24,6 +26,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-hugo',
+    basis: 'summary',
     title: 'Ars geomantiae',
     author: 'Hugo of Santalla',
     year: 'twelfth century',
@@ -34,6 +37,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-greer',
+    basis: 'background',
     title: 'The Art and Practice of Geomancy',
     author: 'John Michael Greer',
     year: '2009',
@@ -43,6 +47,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-ambler',
+    basis: 'summary',
     title: 'More about Geomantic Perfection',
     author: 'The Digital Ambler',
     year: '2014',
@@ -53,6 +58,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-wikipedia-figures',
+    basis: 'opened',
     title: 'Geomantic figures',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -63,6 +69,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-ascher',
+    basis: 'background',
     title: 'Malagasy Sikidy: A Case in Ethnomathematics',
     author: 'Marcia Ascher',
     year: '1997',
@@ -72,6 +79,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'geo-editorial',
+    basis: 'own',
     title: 'Figure meanings and reflective questions',
     author: 'Arcana editorial',
     type: 'editorial',

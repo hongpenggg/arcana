@@ -5,6 +5,7 @@ const ACCESSED = '2026-12-26';
 export const sources: SourceRecord[] = [
   {
     id: 'omikuji-arcana-editorial',
+    basis: 'own',
     title: 'Arcana modern omikuji collection',
     author: 'Arcana editorial',
     type: 'editorial',
@@ -13,6 +14,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'omikuji-wikipedia',
+    basis: 'opened',
     title: 'O-mikuji',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -25,6 +27,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'omikuji-sensoji-faq',
+    basis: 'summary',
     title: 'よくあるご質問 (frequently asked questions)',
     author: 'Sensō-ji',
     type: 'primary-text',
@@ -35,6 +38,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'omikuji-toyokeizai',
+    basis: 'summary',
     title: 'Report on omikuji ranks and makers',
     author: 'Toyo Keizai Online',
     type: 'reference',
@@ -45,6 +49,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'omikuji-kokugakuin',
+    basis: 'summary',
     title: 'Encyclopedia of Shinto: omikuji',
     author: 'Kokugakuin University',
     type: 'museum',

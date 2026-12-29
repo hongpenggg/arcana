@@ -4,6 +4,7 @@ import type { SourceRecord } from '../../core/types.js';
 export const sources: SourceRecord[] = [
   {
     id: 'games-wiki-scarto',
+    basis: 'opened',
     title: 'Scarto',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -15,6 +16,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'games-dummett-mcleod',
+    basis: 'background',
     title: 'A History of Games Played with the Tarot Pack',
     author: 'Michael Dummett and John McLeod',
     year: '2004',
@@ -24,6 +26,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'games-farley',
+    basis: 'background',
     title: 'A Cultural History of Tarot: From Entertainment to Esotericism',
     author: 'Helen Farley',
     year: '2009',
@@ -32,6 +35,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'games-morgan',
+    basis: 'summary',
     title: 'Visconti-Sforza Tarot Cards (MS M.630)',
     author: 'The Morgan Library & Museum',
     type: 'museum',
@@ -42,6 +46,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'games-met',
+    basis: 'summary',
     title: 'Before Fortune-Telling: The History and Structure of Tarot Cards',
     author: 'Tim Husband, The Metropolitan Museum of Art',
     type: 'museum',
@@ -52,6 +57,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'games-vam',
+    basis: 'summary',
     title: 'Tarot cards',
     author: 'Victoria and Albert Museum',
     type: 'museum',
@@ -73,6 +79,7 @@ export const sources: SourceRecord[] = [
       title,
       author: 'Wikipedia contributors',
       type: 'reference',
+      basis: 'opened',
       url: `https://en.wikipedia.org/wiki/${page}`,
       accessed: '2026-12-26',
       licence: 'CC BY-SA',

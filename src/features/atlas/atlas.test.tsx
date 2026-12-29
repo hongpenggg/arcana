@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
-import { getSource } from '../../core/sources.js';
+import { atlasSources, getSource } from '../../core/sources.js';
 import { cards as tarot } from '../../systems/tarot/data.js';
 import { CARDS as lenormand } from '../../systems/lenormand/data.js';
 import AtlasPage from './AtlasPage.js';
@@ -69,6 +69,12 @@ describe('atlas data', () => {
       for (const view of s.views) expect(view.sourceIds.length, `${s.slug} ${view.tradition}`).toBeGreaterThan(0);
       for (const id of [...s.sourceIds, ...s.views.flatMap((v) => v.sourceIds)]) expect(getSource(id), `${s.slug}: ${id}`).toBeDefined();
     }
+  });
+
+  it('cites only records that were opened or written here, and registers none it does not use', () => {
+    const cited = new Set(symbols.flatMap((s) => [...s.sourceIds, ...s.views.flatMap((v) => v.sourceIds)]));
+    for (const id of cited) expect(['opened', 'own'], id).toContain(getSource(id)!.basis);
+    for (const record of atlasSources) if (record.id !== 'atlas-editorial') expect(cited.has(record.id), record.id).toBe(true);
   });
 
   it('searches text and filters by category and tradition together', () => {

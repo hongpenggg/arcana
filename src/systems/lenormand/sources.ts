@@ -3,6 +3,7 @@ import type { SourceRecord } from '../../core/types.js';
 export const sources: SourceRecord[] = [
   {
     id: 'len-wiki-hechtel',
+    basis: 'opened',
     title: 'Johann Kaspar Hechtel',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -14,6 +15,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'len-wiki-lenormand',
+    basis: 'opened',
     title: 'Marie Anne Lenormand',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -25,6 +27,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'len-greer-forerunner',
+    basis: 'summary',
     title: 'A new Lenormand deck discovery',
     author: 'Mary K. Greer',
     year: '2013',
@@ -35,6 +38,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'len-editorial',
+    basis: 'own',
     title: 'Lenormand card meanings, pairs and tableau guidance',
     author: 'Arcana editorial',
     year: '2026',

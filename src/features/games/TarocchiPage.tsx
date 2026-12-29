@@ -17,14 +17,12 @@ export default function TarocchiPage() {
       lede="A three-player trick-taking game from Piedmont, played here against two computer players. No fortunes are told at this table."
     >
       <p className="mb-6 max-w-reading">
-        These are the rules of Scarto as summarised in Wikipedia’s article “Scarto”, which cites Michael Dummett’s The Game of
-        Tarot (1980). It is one regional game among many, not the way tarot was played everywhere or at its beginnings.{' '}
+        The pictures come from a later pack, so go by the number in the corner of each card.{' '}
         <Link className="text-link" to="/learn/history">
           Read the history of tarot
         </Link>
         .
       </p>
-      <p className="mb-6 max-w-reading text-on-ground-muted">{PICTURE_NOTE}</p>
       <div className="mb-8">
         <SegmentedControl
           label="At the table"
@@ -39,7 +37,13 @@ export default function TarocchiPage() {
       </div>
       {view === 'learn' ? <Tutorial onPractise={() => setView('play')} /> : <Practice />}
       <details className="mt-12 max-w-reading">
-        <summary className="min-h-touch cursor-pointer py-2 font-display text-xl">Rules source and what this version simplifies</summary>
+        <summary className="min-h-touch cursor-pointer py-2 font-display text-xl">About these rules and pictures</summary>
+        <p className="mb-3 mt-3">
+          These are the rules of Scarto as summarised in Wikipedia’s article “Scarto”, which cites Michael Dummett’s The Game
+          of Tarot (1980). It is one regional game among many, not the way tarot was played everywhere or at its beginnings.
+        </p>
+        <p className="mb-3">{PICTURE_NOTE}</p>
+        <p>What this version simplifies:</p>
         <ul className="mb-6 mt-3 list-disc space-y-2 pl-5">
           <li>The source does not say how cards are dealt out. Here the pack is shuffled and each player gets 25 at once.</li>
           <li>It does not say who deals first. Here the left player does, so you lead the first hand.</li>

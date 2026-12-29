@@ -29,7 +29,7 @@ describe('artwork records', () => {
       expect(new Set(records.map((a) => a.id)).size).toBe(records.length);
       if (records.length > 0) expect(deckProvenance[deck]?.licenceBasis).toBeTruthy();
       for (const a of records) {
-        for (const url of [a.file, a.file2x]) {
+        for (const url of [a.fileSmall, a.file, a.file2x]) {
           expect(existsSync(onDisk(url)), url).toBe(true);
           expect(statSync(onDisk(url)).size, url).toBeGreaterThan(1000);
         }
@@ -41,7 +41,7 @@ describe('artwork records', () => {
 
   it('ships only complete WebP files for every path in the records', () => {
     for (const a of Object.values(artwork).flat()) {
-      for (const url of [a.file, a.file2x]) {
+      for (const url of [a.fileSmall, a.file, a.file2x]) {
         const bytes = readFileSync(onDisk(url));
         expect(bytes.toString('latin1', 0, 4), url).toBe('RIFF');
         expect(bytes.toString('latin1', 8, 12), url).toBe('WEBP');

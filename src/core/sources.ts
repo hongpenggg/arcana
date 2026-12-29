@@ -18,6 +18,7 @@ import type { SourceRecord, SystemId } from './types.js';
 export const coreSources: SourceRecord[] = [
   {
     id: 'core-dummett-game',
+    basis: 'summary',
     title: 'The Game of Tarot',
     author: 'Michael Dummett',
     year: '1980',
@@ -26,6 +27,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-wicked-pack',
+    basis: 'summary',
     title: 'A Wicked Pack of Cards: The Origins of the Occult Tarot',
     author: 'Ronald Decker, Thierry Depaulis and Michael Dummett',
     year: '1996',
@@ -34,6 +36,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-waite-key',
+    basis: 'summary',
     title: 'The Pictorial Key to the Tarot',
     author: 'Arthur Edward Waite',
     year: '1911',
@@ -46,6 +49,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-hechtel-game',
+    basis: 'summary',
     title: 'Das Spiel der Hofnung (The Game of Hope)',
     author: 'Johann Kaspar Hechtel',
     year: 'about 1799',
@@ -55,6 +59,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-smith-yijing',
+    basis: 'summary',
     title: 'Fathoming the Cosmos and Ordering the World: The Yijing and Its Evolution in China',
     author: 'Richard J. Smith',
     year: '2008',
@@ -65,6 +70,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-strickmann-oracle',
+    basis: 'summary',
     title: 'Chinese Poetry and Prophecy: The Written Oracle in East Asia',
     author: 'Michel Strickmann, edited by Bernard Faure',
     year: '2005',
@@ -75,6 +81,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-reader-tanabe',
+    basis: 'summary',
     title: 'Practically Religious: Worldly Benefits and the Common Religion of Japan',
     author: 'Ian Reader and George J. Tanabe, Jr',
     year: '1998',
@@ -83,6 +90,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-savage-smith',
+    basis: 'summary',
     title: 'Islamic Geomancy and a Thirteenth-Century Divinatory Device',
     author: 'Emilie Savage-Smith and Marion B. Smith',
     year: '1980',
@@ -91,6 +99,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-skinner-geomancy',
+    basis: 'summary',
     title: 'Terrestrial Astrology: Divination by Geomancy',
     author: 'Stephen Skinner',
     year: '1980',
@@ -99,6 +108,7 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-barnes-runes',
+    basis: 'summary',
     title: 'Runes: A Handbook',
     author: 'Michael P. Barnes',
     year: '2012',
@@ -107,10 +117,14 @@ export const coreSources: SourceRecord[] = [
   },
   {
     id: 'core-tacitus-germania',
+    basis: 'opened',
     title: 'Germania, chapter 10',
     author: 'Tacitus',
     year: '98 CE',
     type: 'primary-text',
+    url: 'https://www.gutenberg.org/ebooks/2995',
+    accessed: '2026-12-29',
+    licence: 'Public domain translation',
     supports: 'An outsider’s account of lot-casting with marked slips among Germanic peoples.',
     notes: 'The text does not say the marks were runes.',
   },

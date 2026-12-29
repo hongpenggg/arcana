@@ -135,7 +135,7 @@ function Index() {
                 <li key={card.id}>
                   <Link to={entryPath(deckId, card.id)} className="tarot-tile">
                     <WhenNear>
-                      <CardFace deckId={deckId} cardId={card.id} />
+                      <CardFace deckId={deckId} cardId={card.id} grid />
                     </WhenNear>
                     <span className="block font-bold">{shown.title}</span>
                     <span className="block text-xs text-on-ground-muted">{shown.keywords[theme].join(', ')}</span>

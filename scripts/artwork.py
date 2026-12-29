@@ -2,6 +2,7 @@
 """Fetch, trim and encode the card artwork, then generate src/core/artwork.ts.
 
     python3 scripts/artwork.py build <deck> <cache-dir>   # deck listed in artwork-decks.json
+    python3 scripts/artwork.py small <deck> <cache-dir>   # only the 320px grid size; leaves the others alone
     python3 scripts/artwork.py ts                         # regenerate src/core/artwork.ts
 
 Originals are taken from upload.wikimedia.org one at a time (they are CDN cached),
@@ -89,6 +90,34 @@ def encode(src, dest, width, quality, radius, work):
     return im.size
 
 
+def prepare(card, cfg, raw):
+    """The cropped and trimmed picture that every size is scaled from."""
+    im = Image.open(raw).convert('RGB')
+    if card.get('crop'):
+        im = im.crop(tuple(card['crop']))
+    if cfg.get('trim'):
+        im = im.crop(trim_box(im, cfg['trim']))
+    return im
+
+
+def encode_small(im, deck, card, cfg, cache):
+    """The grid size: tiles are about 154-184 CSS px wide. Returns the fields for the record."""
+    dest = os.path.join(ROOT, 'public', 'cards', deck, card['id'] + '@s.webp')
+    width, _ = encode(im, dest, cfg.get('widthSmall', 320), cfg.get('qualitySmall', 55), cfg.get('radius', 0), cache)
+    return {'fileSmall': f'/cards/{deck}/{card["id"]}@s.webp', 'widthSmall': width}
+
+
+def small(deck, cache):
+    cfg = json.load(open(DECKS))[deck]
+    manifest = json.load(open(MANIFEST))
+    records = {r['id']: r for r in manifest[deck]['assets']}
+    for card in cfg['cards']:
+        raw = os.path.join(cache, card['id'] + os.path.splitext(card['title'])[1].lower())
+        records[card['id']].update(encode_small(prepare(card, cfg, raw), deck, card, cfg, cache))
+    json.dump(manifest, open(MANIFEST, 'w'), indent=1, ensure_ascii=False)
+    print(deck, len(cfg['cards']), 'grid sizes built')
+
+
 def build(deck, cache):
     cfg = json.load(open(DECKS))[deck]
     os.makedirs(cache, exist_ok=True)
@@ -112,11 +141,7 @@ def build(deck, cache):
                 failed.append((card['id'], e.code))
                 continue
             open(raw, 'wb').write(data)
-        im = Image.open(raw).convert('RGB')
-        if card.get('crop'):
-            im = im.crop(tuple(card['crop']))
-        if cfg.get('trim'):
-            im = im.crop(trim_box(im, cfg['trim']))
+        im = prepare(card, cfg, raw)
         size = encode(im, os.path.join(out_dir, card['id'] + '.webp'), cfg.get('width', 420), cfg.get('quality', 72), cfg.get('radius', 0), cache)
         size2x = encode(im, os.path.join(out_dir, card['id'] + '@2x.webp'), cfg.get('width2x', 800), cfg.get('quality2x', 68), cfg.get('radius', 0), cache)
         info = meta[title]
@@ -134,6 +159,7 @@ def build(deck, cache):
                   'licence': licence + (f' ({", ".join(tags)})' if tags else '')}
         if get('AttributionRequired') == 'true':
             record['attribution'] = get('Attribution') or f'{record["creator"]}, {licence}, via Wikimedia Commons'
+        record.update(encode_small(im, deck, card, cfg, cache))
         records.append(record)
     manifest[deck] = {'provenance': cfg['provenance'], 'assets': records}
     json.dump(manifest, open(MANIFEST, 'w'), indent=1, ensure_ascii=False)
@@ -152,6 +178,7 @@ def ts():
              '  /** Public URL of the grid-size image. */', '  file: string;',
              '  /** Public URL of the detail-size image. */', '  file2x: string;',
              '  width: number;', '  height: number;', '  width2x: number;', '  height2x: number;',
+             '  /** Public URL of the smallest size, for grids of many cards. */', '  fileSmall: string;', '  widthSmall: number;',
              '  creator: string;', '  year: string;', '  sourceUrl: string;', '  sourceTitle: string;',
              '  licence: string;', '  attribution?: string;', '}', '',
              'export interface DeckProvenance {',
@@ -175,4 +202,6 @@ def ts():
 if __name__ == '__main__':
     if sys.argv[1] == 'build':
         build(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == 'small':
+        small(sys.argv[2], sys.argv[3])
     ts()

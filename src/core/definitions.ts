@@ -1,4 +1,8 @@
-/** Eager, light metadata for every system. Heavy content lives in src/systems/<id>. */
+/**
+ * Eager, light metadata for every system. Heavy content lives in src/systems/<id>.
+ * The dates and history lines were rechecked on 2026-12-29 against the English Wikipedia
+ * articles on each practice and Gutenberg's Tacitus; they are Arcana's editorial summary.
+ */
 import type { OracleSystemDefinition, SystemId } from './types.js';
 
 export const definitions: OracleSystemDefinition[] = [
@@ -36,7 +40,7 @@ export const definitions: OracleSystemDefinition[] = [
     alternateNames: ['Petit Lenormand'],
     classifications: ['historical-card-game', 'modern-interpretive-practice'],
     origin: 'German-speaking Europe',
-    period: 'Cards from about 1799; named Lenormand decks from the 1840s',
+    period: 'Cards from about 1799; decks named for Lenormand after her death in 1843',
     culturalContext:
       'The 36 pictures descend from a German parlour game, the Game of Hope. Publishers later sold the deck under the name of the Paris fortune-teller Marie-Anne Lenormand, who died in 1843 and did not design it.',
     readingType: '36 small picture cards, read in combination',
@@ -166,7 +170,7 @@ export const definitions: OracleSystemDefinition[] = [
     alternateNames: ['Rune casting', 'Elder Futhark'],
     classifications: ['modern-interpretive-practice'],
     origin: 'Germanic-speaking Europe; divinatory system modern',
-    period: 'Script attested from the second century, possibly earlier; this way of casting from the twentieth',
+    period: 'Script attested from the second century, possibly earlier; this way of casting is modern',
     culturalContext:
       'Runes were alphabets used to write Germanic languages. No surviving source explains how, or whether, they were cast to answer questions. The meanings used by readers today are modern.',
     readingType: '24 stones or staves marked with the Elder Futhark',

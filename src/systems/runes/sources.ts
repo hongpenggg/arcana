@@ -3,6 +3,7 @@ import type { SourceRecord } from '../../core/types.js';
 export const sources: SourceRecord[] = [
   {
     id: 'rune-dickins',
+    basis: 'opened',
     title: 'Runic and Heroic Poems of the Old Teutonic Peoples (rune poem translations)',
     author: 'Bruce Dickins',
     year: '1915',
@@ -14,6 +15,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-bellows',
+    basis: 'opened',
     title: 'Hovamol (Hávamál), in The Poetic Edda',
     author: 'Henry Adams Bellows',
     year: '1923',
@@ -25,6 +27,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-gordon',
+    basis: 'opened',
     title: 'The Germany of Tacitus, chapter 10',
     author: 'Tacitus, translated by Thomas Gordon',
     type: 'primary-text',
@@ -35,6 +38,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-futhark',
+    basis: 'opened',
     title: 'Elder Futhark, with the inscriptions it links to (Kylver, Vadstena, Vimose, Lindholm, Stentoften)',
     author: 'Wikipedia contributors',
     type: 'reference',
@@ -46,6 +50,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-page',
+    basis: 'background',
     title: 'Runes (Reading the Past)',
     author: 'R. I. Page',
     year: '1987',
@@ -55,6 +60,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-blum',
+    basis: 'summary',
     title: 'The Book of Runes',
     author: 'Ralph Blum',
     year: '1982',
@@ -65,6 +71,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-armanen',
+    basis: 'background',
     title: 'Das Geheimnis der Runen (The Secret of the Runes)',
     author: 'Guido von List',
     year: '1908',
@@ -74,6 +81,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-adl',
+    basis: 'summary',
     title: 'Hate on Display: Othala rune and Tyr rune',
     author: 'Anti-Defamation League',
     type: 'reference',
@@ -83,6 +91,7 @@ export const sources: SourceRecord[] = [
   },
   {
     id: 'rune-editorial',
+    basis: 'own',
     title: 'Modern readings and casting positions',
     author: 'Arcana editorial',
     type: 'editorial',
