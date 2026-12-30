@@ -1,0 +1,123 @@
+/* A scholar's desk: paper, ink, one cinnabar. */
+[data-room='iching'] a:not([class]) { text-decoration: underline; text-underline-offset: 0.2em; }
+[data-room='iching'] .ic-h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 2.25rem; }
+[data-room='iching'] .ic-h3 { font-family: var(--font-display); font-size: 1.1875rem; margin-bottom: 0.5rem; }
+.ic-question { max-width: 68ch; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+
+.ic-start { display: grid; gap: 1.5rem; }
+.ic-name { writing-mode: vertical-rl; text-orientation: upright; font-family: var(--font-display); font-weight: 700; line-height: 1.1; color: var(--ink); margin: 0; }
+.ic-name-title { font-size: clamp(5rem, 14vw, 10rem); justify-self: start; }
+@media (max-width: 47.99rem) { .ic-name-title { writing-mode: horizontal-tb; font-size: 4rem; } }
+@media (min-width: 48rem) { .ic-start { grid-template-columns: auto minmax(0, 1fr); gap: 4rem; } }
+.ic-method { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.125rem 0.875rem; align-items: start; padding: 0.875rem 0; border-bottom: 1px solid var(--rule); cursor: pointer; max-width: 68ch; }
+.ic-method-name { font-weight: 700; }
+.ic-method-how { grid-column: 2; font-size: 0.9375rem; }
+.ic-method input { grid-row: span 2; width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--accent); flex: none; }
+
+.ic-desk { display: grid; gap: 2rem; }
+@media (min-width: 56rem) { .ic-desk { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
+.ic-work { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.ic-sheet { order: -1; background: var(--surface); padding: 1.5rem 1.25rem; box-shadow: 0 1px 0 var(--rule), 0 14px 30px -18px rgb(21 23 26 / 0.45); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+@media (min-width: 56rem) { .ic-sheet { order: 0; position: sticky; top: 1rem; padding-block: 2.5rem; } }
+.ic-sum { font-size: 1.1875rem; min-height: 1.75rem; }
+.ic-aside { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.9375rem; }
+
+.ic-coins { display: flex; gap: clamp(0.5rem, 4vw, 2rem); }
+.ic-coin { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: clamp(5rem, 26vw, 8rem); }
+.ic-coin-face { width: 100%; filter: drop-shadow(0 4px 3px rgb(21 23 26 / 0.25)); }
+.ic-bronze { fill: #8a6f3e; }
+.ic-rim { fill: none; stroke: #e9d9ab; stroke-width: 2.5; }
+.ic-hole { fill: var(--ground); }
+.ic-script text { fill: #fbf0cb; font-family: var(--font-display); font-size: 17px; text-anchor: middle; }
+.ic-landing { animation: ic-land 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+.ic-landing:nth-child(2) { animation-delay: 0.08s; }
+.ic-landing:nth-child(3) { animation-delay: 0.16s; }
+@keyframes ic-land { 0% { transform: translateY(-2.5rem) rotateX(540deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; } }
+
+.ic-heaps { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; }
+.ic-bundle { margin: 0; max-width: 100%; }
+.ic-bundle svg { max-width: 100%; height: auto; }
+.ic-bundle line { stroke: #6f6440; stroke-width: 2.4; stroke-linecap: round; }
+.ic-bundle line.ic-picked { stroke: var(--accent); }
+
+.ic-figure { display: flex; flex-direction: column; gap: 0.85rem; width: min(14rem, 100%); color: var(--ink); }
+.ic-figure-small { width: 5rem; gap: 0.3rem; }
+.ic-line { position: relative; height: 1.15rem; margin-right: 1.5rem; }
+.ic-figure-small .ic-line { height: 0.45rem; margin-right: 0.9rem; }
+.ic-stroke { display: block; width: 100%; height: 100%; fill: currentColor; }
+.ic-empty { display: block; height: 100%; border-bottom: 1px dashed var(--rule); }
+.ic-changing { color: var(--accent); }
+.ic-mark { position: absolute; left: calc(100% + 0.4rem); top: 50%; transform: translateY(-50%); font-size: 1.25rem; line-height: 1; }
+.ic-figure-small .ic-mark { font-size: 0.8rem; left: calc(100% + 0.2rem); }
+.ic-brush .ic-stroke { animation: ic-brush 0.5s ease-out both; }
+@keyframes ic-brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ic-turned .ic-stroke { animation: ic-move 0.8s 0.15s ease-in-out both; }
+@keyframes ic-move { from { transform: translateX(-45%); opacity: 0; color: var(--accent); fill: var(--accent); } to { transform: none; opacity: 1; } }
+
+.ic-reading { display: flex; flex-direction: column; gap: 2.5rem; }
+.ic-head { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; justify-content: space-between; }
+.ic-plate { display: flex; gap: 1.5rem; align-items: flex-start; min-width: 0; }
+.ic-plate .ic-name { font-size: clamp(4.5rem, 13vw, 9rem); }
+.ic-plate-text { padding-top: 0.5rem; max-width: 22rem; }
+.ic-seal { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; margin-right: 0.6rem; background: var(--accent); color: var(--accent-ink); font-size: 1rem; border-radius: 3px; vertical-align: 0.15em; }
+.ic-figures { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+.ic-figures figure { margin: 0; width: min(14rem, 100%); }
+.ic-figures figcaption { margin-top: 0.75rem; font-size: 0.9375rem; }
+@media (max-width: 30rem) { .ic-figures { gap: 1rem; flex-wrap: nowrap; width: 100%; } .ic-figures figure { flex: 1; min-width: 0; } }
+.ic-compact { display: flex; gap: 1.25rem; align-items: flex-start; }
+.ic-compact .ic-figures { gap: 0.75rem; flex: none; width: auto; }
+.ic-compact figure { width: 5rem; flex: none; }
+.ic-compact figcaption { font-size: 0.8125rem; }
+@media (max-width: 30rem) { .ic-compact { flex-wrap: wrap; } }
+
+.ic-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+.ic-check { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 2.75rem; }
+.ic-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+.ic-passage { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.ic-pair { display: grid; gap: 0.75rem 2.5rem; }
+@media (min-width: 48rem) { .ic-pair { grid-template-columns: minmax(0, 18rem) minmax(0, 68ch); } }
+.ic-zh { font-family: var(--font-display); font-size: 1.4375rem; line-height: 1.9; }
+.ic-legge p { line-height: 1.7; }
+.ic-details { margin-top: 1rem; max-width: 68ch; }
+.ic-details summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-block: 0.6rem; font-weight: 700; }
+
+.ic-scroll { overflow-x: auto; max-width: 100%; }
+.ic-table { border-collapse: collapse; }
+.ic-table th { padding: 0.35rem 0.5rem; font-size: 0.9375rem; white-space: nowrap; }
+.ic-table td { border: 1px solid var(--rule); padding: 0; background: var(--surface); text-align: center; }
+.ic-table td:empty { border: 0; background: none; }
+.ic-table td a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 4.25rem; min-height: 4.25rem; text-decoration: none; }
+.ic-table td a:hover { background: var(--ink); color: var(--surface); }
+.ic-cell-name { font-family: var(--font-display); font-size: 1.1875rem; }
+.ic-results { margin-top: 0.75rem; max-width: 34rem; }
+.ic-results a { display: flex; align-items: center; gap: 1rem; min-height: 3rem; border-bottom: 1px solid var(--rule); }
+.ic-symbol { font-size: 1.75rem; }
+.ic-related { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 0.75rem; }
+.ic-related a, .ic-neighbours a { display: inline-block; min-height: 2.75rem; padding-block: 0.6rem; }
+.ic-neighbours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; border-top: 1px solid var(--rule); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-landing, .ic-brush .ic-stroke, .ic-turned .ic-stroke { animation: none; }
+}
+
+[data-room='iching'] .ic-table a { text-decoration: none; }
+@media (max-width: 55.99rem) {
+  .ic-sheet { padding-block: 0.875rem; gap: 0.5rem; }
+  .ic-sheet .ic-figure { gap: 0.45rem; }
+  .ic-sheet .ic-line { height: 0.75rem; }
+}
+
+/* On a wide page the pair of hexagrams is the thing to look at; the text keeps its measure. */
+@media (min-width: 72rem) {
+  .ic-desk { grid-template-columns: minmax(0, 1fr) 34rem; }
+  .ic-sheet .ic-figure { width: 24rem; gap: 1.5rem; }
+  .ic-sheet .ic-line { height: 2rem; margin-right: 2.5rem; }
+  .ic-head .ic-figures { gap: 2.5rem; }
+  .ic-head .ic-plate-text { max-width: 18rem; }
+  .ic-head .ic-figures figure, .ic-head .ic-figure { width: 17rem; }
+  .ic-head .ic-figure { gap: 1.4rem; }
+  .ic-head .ic-line { height: 1.75rem; margin-right: 2rem; }
+}
+@media (min-width: 72rem) {
+  .ic-head .ic-mark, .ic-sheet .ic-mark { font-size: 1.75rem; }
+}

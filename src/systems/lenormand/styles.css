@@ -1,0 +1,430 @@
+/*
+ * The Lenormand room: a card table of aged stock. The cards keep the old pack layout,
+ * with the playing-card inset at the head, and are the only boxed things in the room.
+ */
+[data-room='lenormand'] .len-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 5 / 8;
+  padding: 4%;
+  background: #f3ecd6;
+  color: #2a2a20;
+  border: 1px solid #2a2a20;
+  border-radius: 6%/4%;
+  outline: 1px solid #8d7f55;
+  outline-offset: -5px;
+  box-shadow: 0 2px 0 #a89a6f, 0 4px 10px rgb(42 42 32 / 0.18);
+  overflow: hidden;
+}
+
+[data-room='lenormand'] .len-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2% 5% 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums;
+  font-size: max(11px, 10cqw);
+  line-height: 1.2;
+}
+
+[data-room='lenormand'] .len-inset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  border: 1px solid currentcolor;
+  border-radius: 2px;
+  padding: 0 0.25em;
+  background: #fbf7e8;
+}
+[data-room='lenormand'] .len-inset svg {
+  width: 0.8em;
+  height: 0.8em;
+  fill: currentcolor;
+}
+[data-room='lenormand'] .len-hearts,
+[data-room='lenormand'] .len-diamonds {
+  color: #8c2a1e;
+}
+
+[data-room='lenormand'] .len-card-art {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  padding: 2%;
+}
+[data-room='lenormand'] .len-card-art svg,
+[data-room='lenormand'] .len-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-room='lenormand'] .len-card-name {
+  font-family: var(--font-display);
+  font-size: max(11px, 13cqw);
+  text-align: center;
+  line-height: 1.3;
+  padding-bottom: 2%;
+  white-space: nowrap;
+}
+
+[data-room='lenormand'] .len-back {
+  background-color: #34543f;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 7px, rgb(245 239 217 / 0.22) 7px 8px),
+    repeating-linear-gradient(-45deg, transparent 0 7px, rgb(245 239 217 / 0.22) 7px 8px);
+  outline: 2px solid #d9ceac;
+  outline-offset: -7px;
+}
+
+/* shuffle and lay */
+[data-room='lenormand'] .len-deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+[data-room='lenormand'] .len-deck {
+  position: relative;
+  width: 96px;
+  height: 154px;
+}
+[data-room='lenormand'] .len-deck > * {
+  position: absolute;
+  inset: 0;
+}
+[data-room='lenormand'] .len-shuffling {
+  margin-inline: 3rem;
+}
+[data-room='lenormand'] .len-shuffling > :nth-child(1) {
+  animation: len-riffle-left 0.55s ease-in-out 2;
+}
+[data-room='lenormand'] .len-shuffling > :nth-child(3) {
+  animation: len-riffle-right 0.55s ease-in-out 2;
+}
+@keyframes len-riffle-left {
+  50% {
+    transform: translateX(-52px) rotate(-7deg);
+  }
+}
+@keyframes len-riffle-right {
+  50% {
+    transform: translateX(52px) rotate(7deg);
+  }
+}
+
+[data-room='lenormand'] .len-facedown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+[data-room='lenormand'] .len-facedown li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: clamp(72px, 24vw, 120px);
+  text-align: center;
+}
+[data-room='lenormand'] .len-facedown-tableau {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+  max-width: 44rem;
+}
+[data-room='lenormand'] .len-facedown-tableau li {
+  width: auto;
+}
+[data-room='lenormand'] .len-facedown-tableau li:nth-child(33) {
+  grid-column-start: 3;
+}
+[data-room='lenormand'] .len-place {
+  display: block;
+  aspect-ratio: 5 / 8;
+  border: 1px dashed #56533f;
+  border-radius: 6%/4%;
+}
+
+/* lines */
+[data-room='lenormand'] .len-scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.5rem 0.25rem 0.75rem;
+  max-width: 100%;
+}
+[data-room='lenormand'] .len-line {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+}
+[data-room='lenormand'] .len-step {
+  display: flex;
+  align-items: flex-start;
+}
+[data-room='lenormand'] .len-slot {
+  width: clamp(80px, 22vw, 156px);
+  margin: 0;
+}
+[data-room='lenormand'] .len-slot figcaption {
+  font-size: 0.8125rem;
+  text-align: center;
+  padding-top: 0.5rem;
+}
+[data-room='lenormand'] .len-pick {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.18s ease;
+}
+[data-room='lenormand'] .len-pick[aria-pressed='true'] {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+[data-room='lenormand'] .len-join {
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+[data-room='lenormand'] .len-join[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* the sentence the cards form: the one large piece of type */
+[data-room='lenormand'] .len-sentence {
+  max-width: 68ch;
+  border-block: 3px double var(--ink);
+  padding-block: 1rem;
+}
+[data-room='lenormand'] .len-sum {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+[data-room='lenormand'] .len-meaning {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2.125rem);
+  line-height: 1.25;
+  margin-block: 0.25rem 0.75rem;
+}
+
+[data-room='lenormand'] h2 {
+  margin-bottom: 0.5rem;
+}
+[data-room='lenormand'] details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-weight: 700;
+}
+[data-room='lenormand'] .len-pairlist > li {
+  max-width: 72ch;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+[data-room='lenormand'] .len-meanings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem 2.5rem;
+}
+[data-room='lenormand'] .len-meaning-block {
+  border-top: 1px solid var(--ink);
+  padding-top: 0.75rem;
+}
+[data-room='lenormand'] .len-meaning-block > * + *,
+[data-room='lenormand'] .len-note > * + * {
+  margin-top: 0.6rem;
+}
+[data-room='lenormand'] .len-note {
+  max-width: 70ch;
+}
+
+/* Grand Tableau */
+[data-room='lenormand'] .len-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+[data-room='lenormand'] .len-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-start;
+}
+[data-room='lenormand'] .len-map {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 22rem);
+}
+[data-room='lenormand'] .len-map span {
+  font-size: 0.8125rem;
+  text-align: center;
+  line-height: 1.75;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+[data-room='lenormand'] .len-map .len-map-you {
+  font-weight: 700;
+  text-decoration: underline;
+}
+[data-room='lenormand'] .len-legend {
+  font-size: 0.875rem;
+}
+[data-room='lenormand'] .len-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-room='lenormand'] .len-swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--ink);
+}
+[data-room='lenormand'] .len-map .len-mark-row,
+[data-room='lenormand'] .len-swatch.len-mark-row {
+  background: #b9cdb4;
+}
+[data-room='lenormand'] .len-map .len-mark-col,
+[data-room='lenormand'] .len-swatch.len-mark-col {
+  background: #b7c6d6;
+}
+[data-room='lenormand'] .len-map .len-mark-diag,
+[data-room='lenormand'] .len-swatch.len-mark-diag {
+  background: #e3cd8c;
+}
+[data-room='lenormand'] .len-map .len-mark-knight,
+[data-room='lenormand'] .len-swatch.len-mark-knight {
+  background: #dcae9c;
+}
+[data-room='lenormand'] .len-map .len-mark-chosen,
+[data-room='lenormand'] .len-swatch.len-mark-chosen {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+[data-room='lenormand'] .len-hint {
+  font-size: 0.875rem;
+}
+[data-room='lenormand'] .len-grid {
+  display: grid;
+  gap: 8px;
+  min-width: 46rem;
+  padding: 4px;
+}
+[data-room='lenormand'] .len-cell {
+  padding: 4px;
+  border-radius: 6px;
+}
+[data-room='lenormand'] .len-cell button {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+[data-room='lenormand'] .len-cell.len-mark-row {
+  background: #9fbd99;
+}
+[data-room='lenormand'] .len-cell.len-mark-col {
+  background: #9db3ca;
+}
+[data-room='lenormand'] .len-cell.len-mark-diag {
+  background: #d9bb62;
+}
+[data-room='lenormand'] .len-cell.len-mark-knight {
+  background: #cf917a;
+}
+[data-room='lenormand'] .len-cell.len-mark-chosen {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+[data-room='lenormand'] .len-house,
+[data-room='lenormand'] .len-tag {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
+}
+[data-room='lenormand'] .len-house {
+  padding-top: 0.2rem;
+  font-style: italic;
+}
+[data-room='lenormand'] .len-tag {
+  font-weight: 700;
+}
+[data-room='lenormand'] .len-lines dt {
+  font-weight: 700;
+  padding-top: 0.5rem;
+}
+
+[data-room='lenormand'] .len-compact > * + * {
+  margin-top: 0.75rem;
+}
+[data-room='lenormand'] .len-compact .len-line {
+  gap: 0.5rem;
+  margin-inline: 0;
+  flex-wrap: wrap;
+  width: auto;
+}
+[data-room='lenormand'] .len-compact .len-slot {
+  width: 76px;
+}
+[data-room='lenormand'] .len-compact .len-grid {
+  gap: 2px;
+  min-width: 36rem;
+}
+[data-room='lenormand'] .len-compact .len-cell {
+  padding: 2px;
+}
+
+/* encyclopedia */
+[data-room='lenormand'] .len-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.75rem;
+}
+[data-room='lenormand'] .len-index a {
+  display: block;
+  border-radius: 8px;
+}
+[data-room='lenormand'] .len-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+[data-room='lenormand'] .len-entry-card {
+  width: min(100%, 17rem);
+}
+[data-room='lenormand'] .len-swap {
+  width: auto;
+  font-weight: 700;
+}
+[data-room='lenormand'] .len-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+[data-room='lenormand'] .len-prevnext a {
+  padding-block: 0.6rem;
+}
+
+/* fills used by the vignettes; unscoped names are prefixed so they stay ours */
+[data-room='lenormand'] .len-t,
+.len-card .len-t {
+  fill: #c8a45a;
+}
+[data-room='lenormand'] .len-p,
+.len-card .len-p {
+  fill: #f3ecd6;
+}
+[data-room='lenormand'] .len-k,
+.len-card .len-k {
+  fill: #2a2a20;
+}

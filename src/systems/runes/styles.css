@@ -1,0 +1,212 @@
+/* Forest floor, undyed cloth and cut pine. */
+[data-room='runes'] {
+  font-family: 'Alegreya', Georgia, serif;
+}
+[data-room='runes'] .rn-glyph {
+  font-family: 'Noto Sans Runic', sans-serif;
+  font-size: 1.25em;
+}
+
+/* A split pine stave: pale sapwood with grain, the carving burnt dark. */
+[data-room='runes'] .rn-stave,
+[data-room='runes'] .rn-blind {
+  background-color: #c99b66;
+  background-image: repeating-linear-gradient(91deg, transparent 0 5px, rgb(110 62 24 / 0.28) 5px 6px, transparent 6px 11px, rgb(255 232 196 / 0.25) 11px 13px);
+  box-shadow: 0 3px 0 #6d4524, 0 6px 10px rgb(0 0 0 / 0.45);
+  border-radius: 45% 45% 40% 40% / 7% 7% 6% 6%;
+}
+[data-room='runes'] .rn-stave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 9rem;
+  flex: none;
+  color: #2b1708;
+}
+[data-room='runes'] .rn-carving {
+  width: 75%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+[data-room='runes'] .rn-carving.is-cutting line {
+  stroke-dasharray: 1;
+  animation: rn-cut 0.3s ease-out both;
+}
+@keyframes rn-cut {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* The cloth */
+[data-room='runes'] .rn-cloth {
+  max-width: 44rem;
+  padding: 1.5rem 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+  background-color: #6f6a58;
+  background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 3rem rgb(0 0 0 / 0.55);
+}
+/* Reaching: only the end grain shows, gathered close. */
+[data-room='runes'] .rn-cloth.is-reach {
+  grid-template-columns: repeat(6, minmax(0, 3.5rem));
+  justify-content: center;
+  border-radius: 45% / 18%;
+  padding-block: 2.5rem;
+}
+[data-room='runes'] .is-reach .rn-blind {
+  aspect-ratio: 1;
+  min-height: 2.75rem;
+  border-radius: 38%;
+  background-image: repeating-radial-gradient(circle at 42% 55%, transparent 0 4px, rgb(100 54 20 / 0.45) 4px 5px);
+}
+/* Casting: whole staves lying face down where they fell. */
+[data-room='runes'] .rn-cloth.is-cast {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: 1.25rem;
+  border-radius: 0.5rem;
+}
+[data-room='runes'] .is-cast .rn-blind {
+  justify-self: center;
+  width: 2.75rem;
+  height: 5rem;
+  filter: brightness(0.86);
+}
+[data-room='runes'] .rn-blind:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+[data-room='runes'] .rn-blind:disabled {
+  visibility: hidden;
+}
+
+[data-room='runes'] .rn-taken {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+[data-room='runes'] .rn-taken li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 8rem;
+  text-align: center;
+}
+
+/* The reading */
+[data-room='runes'].rn-result > ol > li + li {
+  margin-top: 3rem;
+  border-top: 3px double var(--rule);
+  padding-top: 2rem;
+}
+[data-room='runes'] .rn-fallen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  align-items: flex-start;
+}
+[data-room='runes'] .rn-body {
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-width: 68ch;
+}
+[data-room='runes'] .rn-soft {
+  opacity: 0.85;
+}
+[data-room='runes'] .rn-layers {
+  margin-top: 1rem;
+}
+[data-room='runes'] .rn-layers section {
+  padding: 0.875rem 1rem;
+}
+[data-room='runes'] .rn-layers h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+/* Each layer has its own ground, so evidence and interpretation cannot be mistaken. */
+[data-room='runes'] .rn-name {
+  border-bottom: 1px solid var(--rule);
+}
+[data-room='runes'] .rn-proto {
+  font-weight: 700;
+}
+[data-room='runes'] .rn-poems {
+  border-left: 3px solid var(--on-ground-muted);
+  font-style: italic;
+}
+[data-room='runes'] .rn-poems :is(h3, dt, p) {
+  font-style: normal;
+}
+[data-room='runes'] .rn-poems dt {
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+[data-room='runes'] .rn-evidence {
+  background: #3b4240;
+  color: #eeefe6;
+  margin-block: 0.75rem;
+}
+[data-room='runes'] .rn-modern {
+  border: 2px dashed var(--accent);
+}
+[data-room='runes'] .rn-modern {
+  padding: 0.875rem 1rem;
+  margin-top: 1rem;
+}
+[data-room='runes'] .rn-modern h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+[data-room='runes'] .rn-answer {
+  font-size: 1.4375rem;
+  line-height: 1.45;
+  margin-block: 0.35rem 0.5rem;
+}
+[data-room='runes'] .rn-more summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: underline;
+}
+[data-room='runes'] .rn-quote {
+  font-size: 1.1875rem;
+  font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
+
+[data-room='runes'] .rn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+[data-room='runes'] .rn-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1.5rem 0.75rem;
+  margin-top: 1rem;
+}
+[data-room='runes'] .rn-row a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+[data-room='runes'] .rn-row .rn-stave {
+  margin-bottom: 0.5rem;
+}
+[data-room='runes'] .rn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-room='runes'] * { animation: none !important; }
+}

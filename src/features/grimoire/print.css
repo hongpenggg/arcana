@@ -1,0 +1,23 @@
+@media print {
+  /* The site header and footer only: the page's own heading is in a header too. */
+  #root > div > header,
+  #root > div > footer,
+  [data-room] button,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  [data-room] {
+    --ground: #fff !important;
+    --surface: #fff !important;
+    --ink: #000 !important;
+    --muted: #333 !important;
+    --on-ground: #000 !important;
+    --on-ground-muted: #333 !important;
+    --rule: #999 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

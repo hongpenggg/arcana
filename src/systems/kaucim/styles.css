@@ -1,0 +1,295 @@
+/* Kau cim: a dark lacquer hall, gilt rules, bamboo, and a yellow printed lot. */
+[data-room="kaucim"] .kc-room {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-start;
+}
+[data-room="kaucim"] h2,
+[data-room="kaucim"] h3 {
+  color: #e2b24e;
+}
+[data-room="kaucim"] .kc-hall,
+[data-room="kaucim"] .kc-reading {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  [data-room="kaucim"] .kc-hall {
+    grid-template-columns: 22rem minmax(0, 1fr);
+  }
+  [data-room="kaucim"] .kc-reading {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  }
+}
+[data-room="kaucim"] .kc-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 34rem;
+  min-width: 0;
+  border-top: 1px solid #e2b24e;
+  padding-top: 1.25rem;
+}
+
+[data-room="kaucim"] .kc-reading {
+  scroll-margin-top: 1rem;
+}
+
+/* Cylinder */
+[data-room="kaucim"] .kc-cylinder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+[data-room="kaucim"] .kc-tube {
+  width: 15rem;
+  max-width: 100%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+[data-room="kaucim"] .kc-jolt {
+  animation: kc-jolt 0.2s ease-out;
+}
+@keyframes kc-jolt {
+  40% { transform: translateY(-12px); }
+  75% { transform: translateY(4px); }
+}
+[data-room="kaucim"] .kc-shake {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  border: 3px double #2a0808;
+  background: #e2b24e;
+  color: #2a0808;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+[data-room="kaucim"] .kc-shake:active {
+  transform: translateY(3px);
+}
+[data-room="kaucim"] .kc-help {
+  max-width: 20rem;
+}
+[data-room="kaucim"] .kc-progress {
+  width: 10rem;
+  height: 0.375rem;
+  appearance: none;
+  border: 0;
+  background: #7d2f27;
+  accent-color: #e2b24e;
+}
+[data-room="kaucim"] .kc-progress::-webkit-progress-bar {
+  background: #7d2f27;
+}
+[data-room="kaucim"] .kc-progress::-webkit-progress-value {
+  background: #e2b24e;
+}
+[data-room="kaucim"] .kc-progress::-moz-progress-bar {
+  background: #e2b24e;
+}
+
+/* The fallen stick, lying flat */
+[data-room="kaucim"] .kc-stick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #b3261c 0 1.5rem, #e8c583 1.5rem);
+  color: #2a0808;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  animation: kc-fall 0.6s ease-in both;
+}
+[data-room="kaucim"] .kc-stick span:first-child {
+  padding-left: 1.5rem;
+}
+@keyframes kc-fall {
+  from { transform: translateY(-4rem) rotate(-55deg); opacity: 0; }
+}
+[data-room="kaucim"] .kc-jiaobei {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+[data-room="kaucim"] .kc-blocks {
+  width: 13rem;
+}
+[data-room="kaucim"] .kc-outcome {
+  font-weight: 700;
+}
+[data-room="kaucim"] .kc-credit {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* The paper lot */
+[data-room="kaucim"] .kc-lot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+[data-room="kaucim"] .kc-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  background: #efd590;
+  color: #5c0f09;
+  border: 3px solid #9b1c12;
+  outline: 1px solid #9b1c12;
+  outline-offset: -9px;
+  text-align: center;
+  box-shadow: 0 24px 40px rgb(0 0 0 / 0.45);
+}
+[data-room="kaucim"] .kc-paper h2,
+[data-room="kaucim"] .kc-paper h3 {
+  color: #5c0f09;
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px double #9b1c12;
+}
+[data-room="kaucim"] .kc-paper-head span {
+  display: block;
+}
+[data-room="kaucim"] .kc-paper-latin {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+[data-room="kaucim"] .kc-poem {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+[data-room="kaucim"] .kc-poem[lang="en"] {
+  font-size: 1.125rem;
+}
+[data-room="kaucim"] .kc-poem span {
+  display: block;
+}
+[data-room="kaucim"] .kc-vertical {
+  writing-mode: vertical-rl;
+  align-self: center;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.15em;
+}
+[data-room="kaucim"] .kc-vertical span {
+  padding-inline: 0 0.25rem;
+  margin-inline: 0;
+  padding-block: 0 0;
+  border-left: 1px solid #c9862f;
+  width: 3.5rem;
+  text-align: center;
+  line-height: 3.5rem;
+}
+[data-room="kaucim"] .kc-story span {
+  display: block;
+  font-size: 0.875rem;
+}
+[data-room="kaucim"] .kc-direction {
+  align-self: center;
+}
+[data-room="kaucim"] .kc-meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 36rem;
+}
+[data-room="kaucim"] .kc-meaning h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+[data-room="kaucim"] .kc-meaning p + p {
+  margin-top: 0.5rem;
+}
+[data-room="kaucim"] .kc-translation {
+  font-size: 1.1875rem;
+}
+[data-room="kaucim"] .kc-translation span {
+  display: block;
+}
+.kc-result[data-room="kaucim"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: #360b0c;
+  color: #fbe9c6;
+}
+
+/* History and index */
+[data-room="kaucim"] .kc-about,
+[data-room="kaucim"] .kc-finder,
+[data-room="kaucim"] .kc-after {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 44rem;
+  min-width: 0;
+}
+[data-room="kaucim"] .kc-about h2 {
+  font-size: 1.5rem;
+}
+[data-room="kaucim"] .kc-about ul:not(.kc-index) {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+[data-room="kaucim"] .kc-provenance > div {
+  display: grid;
+  gap: 0.25rem 1rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid #7d2f27;
+}
+@media (min-width: 640px) {
+  [data-room="kaucim"] .kc-provenance > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+[data-room="kaucim"] .kc-provenance dt {
+  color: #e2b24e;
+  font-weight: 700;
+}
+[data-room="kaucim"] .kc-index li {
+  border-top: 1px solid #7d2f27;
+}
+[data-room="kaucim"] .kc-index-link {
+  display: grid;
+  grid-template-columns: 2.25rem 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+[data-room="kaucim"] .kc-index-link:hover {
+  color: #e2b24e;
+}
+[data-room="kaucim"] .kc-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+[data-room="kaucim"] .kc-table caption {
+  text-align: left;
+}
+[data-room="kaucim"] .kc-table th,
+[data-room="kaucim"] .kc-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  border-top: 1px solid #7d2f27;
+}
